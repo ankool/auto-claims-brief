@@ -24,7 +24,7 @@ STRESS_SEED = 2028   # every FNOL rewritten with slang and abbreviations
 FIELDS = ["loss_date", "loss_type", "driver_name", "third_party_involved", "third_party_identified",
           "third_party_cited", "insured_at_fault", "rideshare_in_use", "police_report_present", "estimate_total"]
 ADJUSTER_MINUTES_SAVED = 18  # SIMULATED assumption, not measured
-GH = "https://github.com/ankool/claims-brief/blob/main/"
+GH = "https://github.com/ankool/auto-claims-brief/blob/main/"
 
 
 def _f1(tp, fp, fn):

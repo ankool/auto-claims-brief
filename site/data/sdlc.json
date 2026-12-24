@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-24T23:50:53.895Z",
+  "generated": "2026-12-24T23:53:15.028Z",
   "product": "claims-brief",
   "stages": [
     {
@@ -11,7 +11,7 @@
       "artifacts": [
         {
           "title": "Requirements",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/01-requirements.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/01-requirements.md",
           "kind": "doc"
         }
       ],
@@ -25,12 +25,12 @@
       "artifacts": [
         {
           "title": "Design",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/02-design.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/02-design.md",
           "kind": "doc"
         },
         {
           "title": "Schema",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/models.py",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/claims_brief/models.py",
           "kind": "code"
         }
       ],
@@ -44,12 +44,12 @@
       "artifacts": [
         {
           "title": "Build notes",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/03-build.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/03-build.md",
           "kind": "doc"
         },
         {
           "title": "Pipeline",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/brief.py",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/claims_brief/brief.py",
           "kind": "code"
         }
       ],
@@ -63,12 +63,12 @@
       "artifacts": [
         {
           "title": "Eval plan",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/04-testing.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/04-testing.md",
           "kind": "doc"
         },
         {
           "title": "Eval runner",
-          "href": "https://github.com/ankool/claims-brief/blob/main/evals/run_evals.py",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/evals/run_evals.py",
           "kind": "code"
         }
       ],
@@ -88,7 +88,7 @@
       "artifacts": [
         {
           "title": "Review",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/05-review.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/05-review.md",
           "kind": "doc"
         }
       ],
@@ -102,12 +102,12 @@
       "artifacts": [
         {
           "title": "Threat model",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/06-security.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/06-security.md",
           "kind": "doc"
         },
         {
           "title": "Guardrails",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/guardrails.py",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/claims_brief/guardrails.py",
           "kind": "code"
         }
       ],

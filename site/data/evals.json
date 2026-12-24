@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-24T23:50:53.895Z",
+  "generated": "2026-12-24T23:53:15.028Z",
   "product": "claims-brief",
   "suites": [
     {
       "suite": "holdout",
-      "run_id": "eval_9dd021d4fb22",
-      "git_sha": "7801dea465af",
-      "timestamp": "2026-12-24T23:50:53.889Z",
+      "run_id": "eval_c23b2c7c5011",
+      "git_sha": "a1b26fe3d4de",
+      "timestamp": "2026-12-24T23:53:15.023Z",
       "badge": "SIMULATED",
       "passed": true,
       "score": 0.9932,
@@ -111,9 +111,9 @@
     },
     {
       "suite": "stress_messy_text",
-      "run_id": "eval_1f8336dedf4d",
-      "git_sha": "7801dea465af",
-      "timestamp": "2026-12-24T23:50:53.895Z",
+      "run_id": "eval_c226e62ab667",
+      "git_sha": "a1b26fe3d4de",
+      "timestamp": "2026-12-24T23:53:15.028Z",
       "badge": "SIMULATED",
       "passed": false,
       "score": 0.9492,
