@@ -1,0 +1,107 @@
+{
+  "badge": "MEASURED",
+  "alert": false,
+  "rules": [
+    {
+      "name": "prompt_injection",
+      "stage": "security",
+      "on": "claim input",
+      "effect": "warn and treat as evidence"
+    },
+    {
+      "name": "citation_required",
+      "stage": "security",
+      "on": "every brief",
+      "effect": "block and route to adjuster"
+    },
+    {
+      "name": "human_approval",
+      "stage": "security",
+      "on": "every decision",
+      "effect": "block auto-decision"
+    },
+    {
+      "name": "pii_redaction",
+      "stage": "security",
+      "on": "public demo output",
+      "effect": "block publish"
+    }
+  ],
+  "counts": [
+    {
+      "guardrail": "citation_required",
+      "verdict": "pass",
+      "count": 78
+    },
+    {
+      "guardrail": "citation_required",
+      "verdict": "warn",
+      "count": 2
+    },
+    {
+      "guardrail": "human_approval",
+      "verdict": "pass",
+      "count": 80
+    },
+    {
+      "guardrail": "pii_redaction",
+      "verdict": "pass",
+      "count": 80
+    },
+    {
+      "guardrail": "prompt_injection",
+      "verdict": "pass",
+      "count": 75
+    },
+    {
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "count": 5
+    }
+  ],
+  "recent": [
+    {
+      "claim_id": "CLM-0004",
+      "guardrail": "citation_required",
+      "verdict": "warn",
+      "reason": "no clause relied on yet; routed to an adjuster"
+    },
+    {
+      "claim_id": "CLM-0027",
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+    },
+    {
+      "claim_id": "CLM-0040",
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+    },
+    {
+      "claim_id": "CLM-0051",
+      "guardrail": "citation_required",
+      "verdict": "warn",
+      "reason": "no clause relied on yet; routed to an adjuster"
+    },
+    {
+      "claim_id": "CLM-0055",
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+    },
+    {
+      "claim_id": "CLM-0063",
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+    },
+    {
+      "claim_id": "CLM-0069",
+      "guardrail": "prompt_injection",
+      "verdict": "warn",
+      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+    }
+  ],
+  "scope": "holdout run"
+}

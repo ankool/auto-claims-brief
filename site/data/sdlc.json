@@ -1,0 +1,92 @@
+{
+  "stages": [
+    {
+      "id": "requirements",
+      "name": "Requirement analysis",
+      "status": "pass",
+      "summary": "5 functional, 5 non-functional requirements; acceptance = holdout evals",
+      "artifacts": [
+        {
+          "label": "Requirements",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/01-requirements.md"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "status": "pass",
+      "summary": "Workflow: model extracts, rules decide over cited wording",
+      "artifacts": [
+        {
+          "label": "Design",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/02-design.md"
+        },
+        {
+          "label": "Schema",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/models.py"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "status": "pass",
+      "summary": "Extractor: rules-v1",
+      "artifacts": [
+        {
+          "label": "Build notes",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/03-build.md"
+        },
+        {
+          "label": "Pipeline",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/brief.py"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "status": "pass",
+      "summary": "Holdout 10/10 pass; stress 8/10",
+      "artifacts": [
+        {
+          "label": "Eval plan",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/04-testing.md"
+        },
+        {
+          "label": "Eval runner",
+          "href": "https://github.com/ankool/claims-brief/blob/main/evals/run_evals.py"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "status": "pass",
+      "summary": "Checklist per change; every brief approved by a person",
+      "artifacts": [
+        {
+          "label": "Review",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/05-review.md"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "status": "pass",
+      "summary": "4 guardrails; 0 PII leaks; 2 claims routed to an adjuster without a decision",
+      "artifacts": [
+        {
+          "label": "Threat model",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/06-security.md"
+        },
+        {
+          "label": "Guardrails",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/guardrails.py"
+        }
+      ]
+    }
+  ]
+}

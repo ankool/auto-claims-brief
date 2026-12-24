@@ -1,0 +1,17 @@
+[project]
+name = "claims-brief"
+version = "0.1.0"
+description = "Cited, decision-ready auto claim briefs and a subrogation finder, with evals, telemetry and guardrails."
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.25"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["claims_brief", "evals"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

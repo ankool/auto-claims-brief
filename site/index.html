@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Claims Brief · cited claim briefs and subrogation finder</title>
+<meta name="description" content="An AI claims workflow that turns an auto claim file into a cited, decision-ready brief and finds subrogation opportunities. Synthetic data, measured evals, every decision approved by a person.">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#queue">Skip to claim queue</a>
+<div class="shell" data-panel="open">
+
+  <aside class="panel" id="panel" aria-label="Evals, telemetry and guardrails">
+    <div class="panel-head">
+      <button class="rail-toggle" id="panelToggle" aria-expanded="true" aria-controls="panelBody" title="Collapse panel  [">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14"/></svg>
+        <span class="sr-only">Toggle panel</span>
+      </button>
+      <span class="panel-title">Build evidence</span>
+      <span class="rail-alert" id="railAlert" hidden title="An eval is below threshold or a guardrail blocked"></span>
+    </div>
+    <nav class="rail" aria-label="Panel sections">
+      <a href="#p-sdlc" title="AI SDLC"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="5" cy="15" r="2"/><circle cx="15" cy="15" r="2"/><path d="M7 5h6M15 7v6M13 15H7"/></svg><span class="sr-only">AI SDLC</span></a>
+      <a href="#p-evals" title="Evals"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5"/></svg><span class="sr-only">Evals</span></a>
+      <a href="#p-telemetry" title="Telemetry"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 11h4l2-5 4 9 2-4h4"/></svg><span class="sr-only">Telemetry</span></a>
+      <a href="#p-guardrails" title="Guardrails"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6 3v5c0 4-3 7-6 8-3-1-6-4-6-8V5z"/></svg><span class="sr-only">Guardrails</span></a>
+    </nav>
+    <div class="panel-body" id="panelBody">
+      <section id="p-sdlc" class="psec" aria-labelledby="h-sdlc">
+        <header><h2 id="h-sdlc">AI SDLC</h2><span class="badge" data-badge="MEASURED">MEASURED</span></header>
+        <ol class="stages" id="stages"></ol>
+      </section>
+      <section id="p-evals" class="psec" aria-labelledby="h-evals">
+        <header><h2 id="h-evals">Evals</h2><span class="badge" data-badge="MEASURED">MEASURED</span></header>
+        <div id="evals"></div>
+      </section>
+      <section id="p-telemetry" class="psec" aria-labelledby="h-tel">
+        <header><h2 id="h-tel">Telemetry</h2><span class="badge" data-badge="MEASURED">MEASURED</span></header>
+        <dl class="kv" id="telemetry"></dl>
+      </section>
+      <section id="p-guardrails" class="psec" aria-labelledby="h-guard">
+        <header><h2 id="h-guard">Guardrails</h2><span class="badge" data-badge="MEASURED">MEASURED</span></header>
+        <div id="guardrails"></div>
+      </section>
+      <p class="panel-foot">Static page. No trackers; nothing you click leaves this browser.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Insurance · Claims and recovery</p>
+        <h1>Auto Claims Brief</h1>
+        <p class="lede">Turns an auto claim file into a decision-ready brief: facts with sources, a coverage position that quotes the policy word for word, missing documents, and the subrogation money most desks leave behind. A person approves every decision.</p>
+      </div>
+      <div class="mast-meta">
+        <span class="badge" data-badge="SIMULATED">SIMULATED DATA</span>
+        <span class="mono subtle" id="runMeta"></span>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Headline results" id="kpis"></section>
+
+    <div class="work">
+      <section class="queue card" id="queue" aria-labelledby="h-queue">
+        <header class="card-head">
+          <h2 id="h-queue">Claim queue</h2>
+          <div class="filters" role="group" aria-label="Filter claims">
+            <button class="chip-btn" aria-pressed="true" data-filter="all">All</button>
+            <button class="chip-btn" aria-pressed="false" data-filter="subro">Recovery</button>
+            <button class="chip-btn" aria-pressed="false" data-filter="not_covered">Not covered</button>
+            <button class="chip-btn" aria-pressed="false" data-filter="flagged">Flagged</button>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="grid" aria-describedby="queueHelp">
+            <thead><tr>
+              <th scope="col">Claim</th><th scope="col">Loss</th><th scope="col">Position</th>
+              <th scope="col" class="num">Estimate</th><th scope="col" class="num">Recovery</th><th scope="col">Gaps</th><th scope="col"><span class="sr-only">Flags</span></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="queueHelp"><kbd>j</kbd> <kbd>k</kbd> move · <kbd>[</kbd> panel · <kbd>a</kbd> approve · <kbd>o</kbd> override</p>
+      </section>
+
+      <section class="brief card" id="brief" aria-live="polite" aria-label="Claim brief"></section>
+    </div>
+
+    <footer class="foot">
+      <p>Built by Ankur Sharma as a personal project on synthetic data and a synthetic policy wording. No real people, insurers or employer material. Figures marked SIMULATED are not measured outcomes.</p>
+    </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

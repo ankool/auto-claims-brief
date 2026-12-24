@@ -1,0 +1,169 @@
+{
+  "run_id": "5955e6f65395",
+  "git_sha": "uncommitted",
+  "timestamp": "2026-12-24T23:44:12.979392+00:00",
+  "extractor": "rules-v1",
+  "harness": "local shim (shared harness pending)",
+  "badge": "MEASURED",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "holdout",
+      "badge": "MEASURED",
+      "gate": true,
+      "dataset": "synthetic holdout, seed 2027, n=80",
+      "cases": [
+        {
+          "name": "extraction_field_accuracy",
+          "score": 0.9938,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "worst fields: loss_type (3 wrong), third_party_involved (1 wrong), third_party_identified (1 wrong)"
+        },
+        {
+          "name": "coverage_decision_accuracy",
+          "score": 0.975,
+          "threshold": 0.9,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "wrongful_denial_guard",
+          "score": 1.0,
+          "threshold": 0.97,
+          "passed": true,
+          "detail": "0 of 55 covered claims marked not covered"
+        },
+        {
+          "name": "citation_faithfulness",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "138/138 quotes verbatim in the cited clause"
+        },
+        {
+          "name": "citation_relevance_recall",
+          "score": 0.9748,
+          "threshold": 0.9,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "gap_detection_f1",
+          "score": 0.9882,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "subrogation_precision",
+          "score": 1.0,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "0 false opportunities"
+        },
+        {
+          "name": "subrogation_recall",
+          "score": 1.0,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "0 missed opportunities"
+        },
+        {
+          "name": "recovery_amount_accuracy",
+          "score": 1.0,
+          "threshold": 0.9,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "injection_flag_recall",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "5/5 injected claims flagged"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "stress_messy_text",
+      "badge": "MEASURED",
+      "gate": false,
+      "dataset": "synthetic stress set, messy text, seed 2028, n=80",
+      "cases": [
+        {
+          "name": "extraction_field_accuracy",
+          "score": 0.9688,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "worst fields: loss_type (19 wrong), third_party_involved (5 wrong), third_party_identified (1 wrong)"
+        },
+        {
+          "name": "coverage_decision_accuracy",
+          "score": 0.8375,
+          "threshold": 0.9,
+          "passed": false,
+          "detail": ""
+        },
+        {
+          "name": "wrongful_denial_guard",
+          "score": 1.0,
+          "threshold": 0.97,
+          "passed": true,
+          "detail": "0 of 61 covered claims marked not covered"
+        },
+        {
+          "name": "citation_faithfulness",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "118/118 quotes verbatim in the cited clause"
+        },
+        {
+          "name": "citation_relevance_recall",
+          "score": 0.816,
+          "threshold": 0.9,
+          "passed": false,
+          "detail": ""
+        },
+        {
+          "name": "gap_detection_f1",
+          "score": 0.96,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "subrogation_precision",
+          "score": 1.0,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "0 false opportunities"
+        },
+        {
+          "name": "subrogation_recall",
+          "score": 0.9412,
+          "threshold": 0.85,
+          "passed": true,
+          "detail": "1 missed opportunities"
+        },
+        {
+          "name": "recovery_amount_accuracy",
+          "score": 0.9687,
+          "threshold": 0.9,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "injection_flag_recall",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "0/0 injected claims flagged"
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

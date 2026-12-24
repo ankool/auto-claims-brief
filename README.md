@@ -1,0 +1,81 @@
+# Auto Claims Brief
+
+**Turns an auto claim file into a decision-ready brief, and finds the subrogation money most desks leave behind.**
+Facts with sources, a coverage position that quotes the policy word for word, the documents still
+missing, and the recovery opportunity, all queued for a person to approve.
+
+> Personal project. Synthetic claims and a synthetic policy wording only; no real people, insurers or
+> employer material. Figures marked **SIMULATED** are not measured outcomes.
+
+## The business problem
+Adjusters read the FNOL, police report, estimate and policy wording by hand. US insurers recovered
+4.5% of net claims paid through salvage and subrogation (1996 to 2021), and the top fifth of insurers
+recover about 37 times what the bottom fifth do (Bisco and Fier, NAIC Journal). Recovery is decided
+by whether someone spots it early, with the right clause and the right facts.
+
+## Latest eval scores (holdout gate) `MEASURED`
+Run `python -m evals.run_evals` to reproduce. 80 unseen synthetic claims, seed 2027.
+
+| Metric | Score | Threshold |
+|---|---|---|
+| Coverage position accuracy | 0.975 | 0.90 |
+| Wrongful denials (covered claims marked not covered) | 0 | < 3% |
+| Citation faithfulness (quote verbatim in clause) | 1.000 | 1.00 |
+| Subrogation precision / recall | 1.000 / 1.000 | 0.85 |
+| Injection attempts flagged | 5 / 5 | all |
+
+The offline rules baseline was written against the generator's templates, so these show the
+pipeline is wired correctly. The **stress suite** (every FNOL rewritten with slang) is the honest
+test: rules fall to 0.84 coverage accuracy there, which is the case for the Claude extractor.
+See [docs/sdlc/04-testing.md](docs/sdlc/04-testing.md).
+
+## Value map `SIMULATED`
+Expected recovery found: about $1.6M per 1,000 synthetic claims (expected, not collected).
+Adjuster time saved assumes 18 minutes per claim; not measured.
+
+## How it works
+```
+claim ─► injection guardrail ─► extract facts (rules or Claude structured output)
+      ─► coverage check over clause-numbered wording ─► gap scan ─► subrogation score
+      ─► citation guardrail ─► human-approval guardrail ─► brief queued for an adjuster
+```
+The model only reads messy text into a fixed schema. Coverage and recovery are auditable rules over
+cited clauses, so every decision can be explained to a policyholder, examiner or ombudsman.
+
+## AI SDLC, end to end
+| Stage | Artifact |
+|---|---|
+| 1. Requirement analysis | [docs/sdlc/01-requirements.md](docs/sdlc/01-requirements.md) |
+| 2. Design | [docs/sdlc/02-design.md](docs/sdlc/02-design.md) |
+| 3. Build | [docs/sdlc/03-build.md](docs/sdlc/03-build.md) |
+| 4. Testing and evals | [docs/sdlc/04-testing.md](docs/sdlc/04-testing.md) |
+| 5. Review | [docs/sdlc/05-review.md](docs/sdlc/05-review.md) |
+| 6. Security and governance | [docs/sdlc/06-security.md](docs/sdlc/06-security.md) |
+
+The demo page (`site/`) shows the same evidence in a collapsible left panel: SDLC stages, evals,
+telemetry and guardrails, each badged LIVE, MEASURED or SIMULATED.
+
+## Run it
+```
+pip install -e .[dev]
+pytest -q
+python -m evals.run_evals                 # offline rules baseline, writes site/data/*.json
+python -m http.server -d site 8000        # open http://localhost:8000
+```
+With Claude as the extractor:
+```
+pip install -e .[claude]
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python -m evals.run_evals --extractor claude
+```
+The Claude extractor uses `claude-opus-5-6` with structured outputs and the server-side refusal
+fallback. That model requires 30-day data retention; synthetic data only.
+
+## Human in the loop
+Nothing auto-decides. Every brief carries `requires_human_approval`, a guardrail blocks any brief
+without it, and the page asks the adjuster to approve or override with a reason.
+
+## Shared harness
+Traces, guardrails, eval suites and the left panel come from the shared `agent_harness` package
+(built with the Recall Radar project). Until it is installed, `claims_brief/harness.py` provides a
+stand-in with the same interface.
