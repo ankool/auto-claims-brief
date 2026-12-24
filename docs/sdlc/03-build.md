@@ -7,7 +7,7 @@
 | `claims_brief/extract.py` | `RuleExtractor` baseline and `ClaudeExtractor` (structured outputs, refusal fallback) |
 | `claims_brief/brief.py` | The pipeline, one traced span per step |
 | `claims_brief/guardrails.py` | prompt_injection, citation_required, human_approval, pii_redaction |
-| `claims_brief/harness.py` | Bridge to the shared `agent_harness`; local stand-in until it is installed |
+| `agent_harness` (shared) | Trace spans, GuardrailSet, eval Suite, SDLCRecord, export_bundle and the left panel |
 | `evals/run_evals.py` | Eval suites and the JSON the page and panel read |
 
 ## Run

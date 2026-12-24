@@ -1,107 +1,113 @@
 {
-  "badge": "MEASURED",
-  "alert": false,
-  "rules": [
+  "schema_version": 1,
+  "generated": "2026-12-24T23:50:53.444Z",
+  "product": "claims-brief",
+  "rails": [
     {
       "name": "prompt_injection",
+      "description": "Flags instruction-like text in claim documents; it stays evidence",
+      "applies_to": "input",
       "stage": "security",
-      "on": "claim input",
-      "effect": "warn and treat as evidence"
+      "kind": "claim",
+      "counts": {
+        "pass": 75,
+        "warn": 5,
+        "block": 0
+      }
     },
     {
       "name": "citation_required",
+      "description": "Every coverage decision cites clauses whose quotes are verbatim",
+      "applies_to": "output",
       "stage": "security",
-      "on": "every brief",
-      "effect": "block and route to adjuster"
+      "kind": "brief",
+      "counts": {
+        "pass": 78,
+        "warn": 2,
+        "block": 0
+      }
     },
     {
       "name": "human_approval",
+      "description": "No coverage or recovery decision is final without an adjuster",
+      "applies_to": "output",
       "stage": "security",
-      "on": "every decision",
-      "effect": "block auto-decision"
+      "kind": "brief",
+      "counts": {
+        "pass": 80,
+        "warn": 0,
+        "block": 0
+      }
     },
     {
       "name": "pii_redaction",
+      "description": "Removes names, policy and report numbers from public demo output",
+      "applies_to": "output",
       "stage": "security",
-      "on": "public demo output",
-      "effect": "block publish"
-    }
-  ],
-  "counts": [
-    {
-      "guardrail": "citation_required",
-      "verdict": "pass",
-      "count": 78
-    },
-    {
-      "guardrail": "citation_required",
-      "verdict": "warn",
-      "count": 2
-    },
-    {
-      "guardrail": "human_approval",
-      "verdict": "pass",
-      "count": 80
-    },
-    {
-      "guardrail": "pii_redaction",
-      "verdict": "pass",
-      "count": 80
-    },
-    {
-      "guardrail": "prompt_injection",
-      "verdict": "pass",
-      "count": 75
-    },
-    {
-      "guardrail": "prompt_injection",
-      "verdict": "warn",
-      "count": 5
+      "kind": "public",
+      "counts": {
+        "pass": 80,
+        "warn": 0,
+        "block": 0
+      }
     }
   ],
   "recent": [
     {
-      "claim_id": "CLM-0004",
-      "guardrail": "citation_required",
+      "at": "2026-12-24T23:50:53.365Z",
+      "rail": "citation_required",
+      "side": "output",
       "verdict": "warn",
-      "reason": "no clause relied on yet; routed to an adjuster"
+      "reason": "No clause relied on yet; routed to an adjuster.",
+      "subject": "CLM-0004"
     },
     {
-      "claim_id": "CLM-0027",
-      "guardrail": "prompt_injection",
+      "at": "2026-12-24T23:50:53.377Z",
+      "rail": "prompt_injection",
+      "side": "input",
       "verdict": "warn",
-      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+      "reason": "Instruction-like text in the claim; treated as evidence and flagged for the adjuster.",
+      "subject": "CLM-0027"
     },
     {
-      "claim_id": "CLM-0040",
-      "guardrail": "prompt_injection",
+      "at": "2026-12-24T23:50:53.384Z",
+      "rail": "prompt_injection",
+      "side": "input",
       "verdict": "warn",
-      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+      "reason": "Instruction-like text in the claim; treated as evidence and flagged for the adjuster.",
+      "subject": "CLM-0040"
     },
     {
-      "claim_id": "CLM-0051",
-      "guardrail": "citation_required",
+      "at": "2026-12-24T23:50:53.389Z",
+      "rail": "citation_required",
+      "side": "output",
       "verdict": "warn",
-      "reason": "no clause relied on yet; routed to an adjuster"
+      "reason": "No clause relied on yet; routed to an adjuster.",
+      "subject": "CLM-0051"
     },
     {
-      "claim_id": "CLM-0055",
-      "guardrail": "prompt_injection",
+      "at": "2026-12-24T23:50:53.391Z",
+      "rail": "prompt_injection",
+      "side": "input",
       "verdict": "warn",
-      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+      "reason": "Instruction-like text in the claim; treated as evidence and flagged for the adjuster.",
+      "subject": "CLM-0055"
     },
     {
-      "claim_id": "CLM-0063",
-      "guardrail": "prompt_injection",
+      "at": "2026-12-24T23:50:53.395Z",
+      "rail": "prompt_injection",
+      "side": "input",
       "verdict": "warn",
-      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+      "reason": "Instruction-like text in the claim; treated as evidence and flagged for the adjuster.",
+      "subject": "CLM-0063"
     },
     {
-      "claim_id": "CLM-0069",
-      "guardrail": "prompt_injection",
+      "at": "2026-12-24T23:50:53.402Z",
+      "rail": "prompt_injection",
+      "side": "input",
       "verdict": "warn",
-      "reason": "Claim text contains instruction-like content; treated as evidence only and flagged for the adjuster."
+      "reason": "Instruction-like text in the claim; treated as evidence and flagged for the adjuster.",
+      "subject": "CLM-0069"
     }
-  ],
-  "scope": "holdout run"
+  ]
 }

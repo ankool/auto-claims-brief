@@ -13,8 +13,8 @@ Adjusters read the FNOL, police report, estimate and policy wording by hand. US 
 recover about 37 times what the bottom fifth do (Bisco and Fier, NAIC Journal). Recovery is decided
 by whether someone spots it early, with the right clause and the right facts.
 
-## Latest eval scores (holdout gate) `MEASURED`
-Run `python -m evals.run_evals` to reproduce. 80 unseen synthetic claims, seed 2027.
+## Latest eval scores (holdout gate) `SIMULATED`
+Run `python -m evals.run_evals` to reproduce. 80 unseen synthetic claims, seed 2027. Real code, synthetic data, so the shared badge rule labels these SIMULATED.
 
 | Metric | Score | Threshold |
 |---|---|---|
@@ -76,6 +76,6 @@ Nothing auto-decides. Every brief carries `requires_human_approval`, a guardrail
 without it, and the page asks the adjuster to approve or override with a reason.
 
 ## Shared harness
-Traces, guardrails, eval suites and the left panel come from the shared `agent_harness` package
-(built with the Recall Radar project). Until it is installed, `claims_brief/harness.py` provides a
-stand-in with the same interface.
+Traces, guardrails, eval suites, the SDLC record and the left panel (`site/panel.js`, `site/panel.css`)
+come from the shared [`agent-harness`](https://github.com/ankool/agent-harness) package, also used by
+Recall Radar. `export_bundle` writes the four JSON files the panel reads.

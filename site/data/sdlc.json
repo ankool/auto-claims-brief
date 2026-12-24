@@ -1,90 +1,126 @@
 {
+  "schema_version": 1,
+  "generated": "2026-12-24T23:50:53.444Z",
+  "product": "claims-brief",
   "stages": [
     {
       "id": "requirements",
-      "name": "Requirement analysis",
-      "status": "pass",
-      "summary": "5 functional, 5 non-functional requirements; acceptance = holdout evals",
+      "title": "Requirement analysis",
+      "status": "done",
+      "summary": "5 functional and 5 non-functional requirements; acceptance is the holdout suite",
       "artifacts": [
         {
-          "label": "Requirements",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/01-requirements.md"
+          "title": "Requirements",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/01-requirements.md",
+          "kind": "doc"
         }
-      ]
+      ],
+      "gates": []
     },
     {
       "id": "design",
-      "name": "Design",
-      "status": "pass",
-      "summary": "Workflow: model extracts, rules decide over cited wording",
+      "title": "Design",
+      "status": "done",
+      "summary": "Workflow: the model extracts, auditable rules decide over cited wording",
       "artifacts": [
         {
-          "label": "Design",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/02-design.md"
+          "title": "Design",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/02-design.md",
+          "kind": "doc"
         },
         {
-          "label": "Schema",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/models.py"
+          "title": "Schema",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/models.py",
+          "kind": "code"
         }
-      ]
+      ],
+      "gates": []
     },
     {
       "id": "build",
-      "name": "Build",
-      "status": "pass",
-      "summary": "Extractor: rules-v1",
+      "title": "Build",
+      "status": "done",
+      "summary": "Extractor: rules-v1; pipeline of 4 traced steps",
       "artifacts": [
         {
-          "label": "Build notes",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/03-build.md"
+          "title": "Build notes",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/03-build.md",
+          "kind": "doc"
         },
         {
-          "label": "Pipeline",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/brief.py"
+          "title": "Pipeline",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/brief.py",
+          "kind": "code"
         }
-      ]
+      ],
+      "gates": []
     },
     {
       "id": "testing",
-      "name": "Testing",
-      "status": "pass",
-      "summary": "Holdout 10/10 pass; stress 8/10",
+      "title": "Testing",
+      "status": "done",
+      "summary": "Holdout 10/10; stress 8/10 (reported, not gating)",
       "artifacts": [
         {
-          "label": "Eval plan",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/04-testing.md"
+          "title": "Eval plan",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/04-testing.md",
+          "kind": "doc"
         },
         {
-          "label": "Eval runner",
-          "href": "https://github.com/ankool/claims-brief/blob/main/evals/run_evals.py"
+          "title": "Eval runner",
+          "href": "https://github.com/ankool/claims-brief/blob/main/evals/run_evals.py",
+          "kind": "code"
+        }
+      ],
+      "gates": [
+        {
+          "name": "Holdout suite passes every threshold",
+          "passed": true,
+          "detail": ""
         }
       ]
     },
     {
       "id": "review",
-      "name": "Review",
-      "status": "pass",
-      "summary": "Checklist per change; every brief approved by a person",
+      "title": "Review",
+      "status": "done",
+      "summary": "Checklist on every change; every brief approved or overridden by a person",
       "artifacts": [
         {
-          "label": "Review",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/05-review.md"
+          "title": "Review",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/05-review.md",
+          "kind": "doc"
         }
-      ]
+      ],
+      "gates": []
     },
     {
       "id": "security",
-      "name": "Security",
-      "status": "pass",
+      "title": "Security",
+      "status": "done",
       "summary": "4 guardrails; 0 PII leaks; 2 claims routed to an adjuster without a decision",
       "artifacts": [
         {
-          "label": "Threat model",
-          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/06-security.md"
+          "title": "Threat model",
+          "href": "https://github.com/ankool/claims-brief/blob/main/docs/sdlc/06-security.md",
+          "kind": "doc"
         },
         {
-          "label": "Guardrails",
-          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/guardrails.py"
+          "title": "Guardrails",
+          "href": "https://github.com/ankool/claims-brief/blob/main/claims_brief/guardrails.py",
+          "kind": "code"
+        }
+      ],
+      "gates": [
+        {
+          "name": "No PII in public output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Every injected instruction flagged",
+          "passed": true,
+          "detail": ""
         }
       ]
     }

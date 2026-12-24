@@ -3,7 +3,10 @@ name = "claims-brief"
 version = "0.1.0"
 description = "Cited, decision-ready auto claim briefs and a subrogation finder, with evals, telemetry and guardrails."
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.6"]
+dependencies = [
+  "pydantic>=2.6",
+  "agent-harness @ git+https://github.com/ankool/agent-harness.git@main",
+]
 
 [project.optional-dependencies]
 claude = ["anthropic>=2.25"]

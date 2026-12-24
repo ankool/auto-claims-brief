@@ -6,8 +6,9 @@ over the cited policy wording, and a person approves every decision.
 """
 from __future__ import annotations
 
-from .guardrails import all_guardrails
-from .harness import Trace
+from agent_harness import GuardrailBlocked, Trace
+
+from .guardrails import build_rails
 from .models import Brief, ClaimFile, CoverageFinding, Gap, SubrogationAssessment
 from .policy import PolicyWording
 from .synth import decide_coverage, fault_share, find_gaps
@@ -23,23 +24,21 @@ class BriefAgent:
     def __init__(self, extractor, policy: PolicyWording | None = None):
         self.extractor = extractor
         self.policy = policy or PolicyWording()
-        self.guards = all_guardrails(self.policy)
+        self.rails = build_rails(self.policy)
 
     def run(self, claim: ClaimFile, trace: Trace) -> tuple[Brief, list[dict]]:
-        events: list[dict] = []
+        """Returns the brief and the guardrail results recorded for this claim."""
+        ctx = {"subject": claim.claim_id}
+        start = len(self.rails.log)
 
-        def guard(name: str, value) -> str:
-            with trace.span("security", f"guardrail.{name}", claim_id=claim.claim_id) as sp:
-                verdict, reason = self.guards[name](value)
-                sp.set(verdict=verdict, reason=reason)
-            events.append({"claim_id": claim.claim_id, "guardrail": name, "verdict": verdict, "reason": reason})
-            return verdict
-
-        guard("prompt_injection", claim)
+        with trace.span("security", "guardrails.input", claim_id=claim.claim_id):
+            self.rails.run("input", claim, ctx, kind="claim")
 
         with trace.span("build", "extract", claim_id=claim.claim_id, extractor=self.extractor.name) as sp:
             facts, usage = self.extractor.extract(claim)
-            sp.set(**{k: v for k, v in usage.items() if k in ("input_tokens", "output_tokens", "model")})
+            if usage.get("model"):
+                sp.record_usage(model=usage["model"], input_tokens=usage["input_tokens"],
+                                output_tokens=usage["output_tokens"], cost_usd=usage.get("cost_usd", 0.0))
 
         with trace.span("build", "coverage_check", claim_id=claim.claim_id) as sp:
             decision, part, reasons, clause_ids = decide_coverage(claim, facts)
@@ -72,11 +71,16 @@ class BriefAgent:
             claim_id=claim.claim_id, facts=facts, coverage=coverage, gaps=gaps,
             subrogation=subro, next_action=_next_action(claim, coverage, gaps, subro),
         )
-        verdict = guard("citation_required", brief)
-        guard("human_approval", brief)
-        if verdict == "block":
+        try:
+            with trace.span("security", "guardrails.output", claim_id=claim.claim_id):
+                self.rails.run("output", brief, ctx, kind="brief")
+        except GuardrailBlocked as blocked:
             brief.coverage = CoverageFinding(decision="needs_review", coverage_part=None,
-                                             reasons=["Citation check failed; routed to adjuster."], citations=[])
+                                             reasons=[f"Guardrail {blocked.name} blocked: {blocked.reason} Routed to an adjuster."],
+                                             citations=[])
+            brief.next_action = "Hold decision; an adjuster must review this claim."
+        events = [{"claim_id": claim.claim_id, "guardrail": e["rail"], "verdict": e["verdict"], "reason": e["reason"]}
+                  for e in self.rails.log[start:]]
         return brief, events
 
 

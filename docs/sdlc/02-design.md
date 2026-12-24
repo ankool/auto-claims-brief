@@ -20,7 +20,7 @@ claim file ──► guardrail: prompt_injection ──► extract (rules | Clau
 | Baseline | Keyword rules, same schema | CI without credentials, and a measured floor the model must beat |
 | Citations | Clause id + verbatim quote, verified by substring | Faithfulness is checkable without a judge model |
 | Data | Seeded synthetic generator with exact labels | No real people; labels known by construction |
-| Harness | Shared `agent_harness` (built in the Recall Radar project) | One trace, guardrail and eval contract across products |
+| Harness | Shared `agent_harness` (built with Recall Radar) | One trace, guardrail, eval and SDLC contract across products |
 
 ## Data model
 `claims_brief/models.py`: `ClaimFile`, `ExtractedFacts`, `CoverageFinding`, `Citation`, `Gap`,

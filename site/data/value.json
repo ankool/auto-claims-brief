@@ -1,9 +1,9 @@
 {
-  "badge": "SIMULATED",
-  "recovered_per_1000_claims": 1613075,
-  "adjuster_hours_saved_per_1000_claims": 300,
-  "assumptions": [
-    "Recovered dollars are expected recoveries on synthetic claims the agent flagged correctly, not collected money.",
-    "Adjuster time saved assumes 18 minutes per claim; not measured."
-  ]
+ "badge": "SIMULATED",
+ "recovered_per_1000_claims": 1613075,
+ "adjuster_hours_saved_per_1000_claims": 300,
+ "assumptions": [
+  "Recovered dollars are expected recoveries on synthetic claims the agent flagged correctly, not collected money.",
+  "Adjuster time saved assumes 18 minutes per claim; not measured."
+ ]
 }
