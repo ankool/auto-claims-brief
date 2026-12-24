@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-24T23:53:15.028Z",
+  "generated": "2026-12-24T23:56:22.749Z",
+  "alert": false,
   "product": "claims-brief",
   "rails": [
     {
@@ -54,7 +55,7 @@
   ],
   "recent": [
     {
-      "at": "2026-12-24T23:53:14.952Z",
+      "at": "2026-12-24T23:56:22.664Z",
       "rail": "citation_required",
       "side": "output",
       "verdict": "warn",
@@ -62,7 +63,7 @@
       "subject": "CLM-0004"
     },
     {
-      "at": "2026-12-24T23:53:14.963Z",
+      "at": "2026-12-24T23:56:22.676Z",
       "rail": "prompt_injection",
       "side": "input",
       "verdict": "warn",
@@ -70,7 +71,7 @@
       "subject": "CLM-0027"
     },
     {
-      "at": "2026-12-24T23:53:14.970Z",
+      "at": "2026-12-24T23:56:22.682Z",
       "rail": "prompt_injection",
       "side": "input",
       "verdict": "warn",
@@ -78,7 +79,7 @@
       "subject": "CLM-0040"
     },
     {
-      "at": "2026-12-24T23:53:14.975Z",
+      "at": "2026-12-24T23:56:22.688Z",
       "rail": "citation_required",
       "side": "output",
       "verdict": "warn",
@@ -86,7 +87,7 @@
       "subject": "CLM-0051"
     },
     {
-      "at": "2026-12-24T23:53:14.977Z",
+      "at": "2026-12-24T23:56:22.689Z",
       "rail": "prompt_injection",
       "side": "input",
       "verdict": "warn",
@@ -94,7 +95,7 @@
       "subject": "CLM-0055"
     },
     {
-      "at": "2026-12-24T23:53:14.981Z",
+      "at": "2026-12-24T23:56:22.693Z",
       "rail": "prompt_injection",
       "side": "input",
       "verdict": "warn",
@@ -102,7 +103,7 @@
       "subject": "CLM-0063"
     },
     {
-      "at": "2026-12-24T23:53:14.983Z",
+      "at": "2026-12-24T23:56:22.696Z",
       "rail": "prompt_injection",
       "side": "input",
       "verdict": "warn",

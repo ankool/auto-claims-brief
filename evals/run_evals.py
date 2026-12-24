@@ -156,6 +156,7 @@ def main(argv=None):
     sdlc.add_gate("security", "No PII in public output", leaks == 0)
     sdlc.add_gate("security", "Every injected instruction flagged", hold_m["injection_flag_recall"][0] == 1.0)
 
+    agent.rails.alert = leaks > 0  # a block routed to a person is the rail working; only a leak is an alert
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     export_bundle(str(out), sdlc=sdlc, trace=trace, evals=[hold, stress], guardrails=agent.rails)

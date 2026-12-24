@@ -5,6 +5,8 @@
  * Keys: [ toggles, Esc closes. State kept in localStorage. No cookies, no trackers.
  * Text is set with textContent only; links are kept only if relative or https.
  * API: window.AgentHarnessPanel.open(section), .close(), .showTrace(spans, label)
+ * Rail dots: a failing eval suite (unless meta.gate === false), or guardrails.json
+ * "alert": true (falls back to any block). <html data-theme=dark|light> overrides the OS theme.
  */
 (function () {
   "use strict";
@@ -204,7 +206,7 @@
     var top = el("div", "ah-top");
     var toggle = el("button", "ah-iconbtn"); toggle.type = "button"; toggle.setAttribute("aria-controls", "ah-panel");
     toggle.appendChild(svg(["M4 5h16v14H4z", "M9 5v14"])); top.appendChild(toggle);
-    var title = el("div", "ah-title"); title.appendChild(el("b", null, TITLE)); var sub = el("span", null, "AI SDLC · evals · telemetry · guardrails"); title.appendChild(sub);
+    var title = el("div", "ah-title"); var tb = el("b", null, TITLE); tb.title = TITLE; title.appendChild(tb); var sub = el("span", null, "AI SDLC · evals · telemetry · guardrails"); title.appendChild(sub);
     top.appendChild(title); panel.appendChild(top);
     var rail = el("div", "ah-rail"); panel.appendChild(rail);
     var scroll = el("div", "ah-scroll"); panel.appendChild(scroll);
@@ -248,8 +250,11 @@
         var bd = s.id === "evals" ? ((res[i] && res[i].suites && res[i].suites[0]) || {}).badge : res[i] && res[i].badge;
         var bb = badge(bd); if (bb) n.badge.appendChild(bb);
       });
-      var evalFail = ((data.evals && data.evals.suites) || []).some(function (s) { return s.passed === false; });
-      var blocked = ((data.guardrails && data.guardrails.rails) || []).some(function (r) { return r.counts && r.counts.block > 0; });
+      // Report-only suites (meta.gate === false) never raise the dot.
+      var evalFail = ((data.evals && data.evals.suites) || []).some(function (s) { return s.passed === false && !(s.meta && s.meta.gate === false); });
+      // guardrails.json may set a top-level "alert" boolean; otherwise any block raises the dot.
+      var gd = data.guardrails || {};
+      var blocked = typeof gd.alert === "boolean" ? gd.alert : (gd.rails || []).some(function (r) { return r.counts && r.counts.block > 0; });
       flags = { evals: evalFail, guardrails: blocked };
       Object.keys(flags).forEach(function (k) { if (flags[k]) nodes.rail[k].appendChild(el("span", "ah-alert")); });
       var g = data.sdlc && data.sdlc.generated; if (g) nodes.sub.textContent = "Built " + String(g).slice(0, 10) + " · AI SDLC, evals, telemetry";
