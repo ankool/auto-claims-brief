@@ -68,7 +68,7 @@
 
   var data = {}, state = { open: false, sections: {} }, nodes = {}, flags = {};
 
-  var ENGINE = { deterministic: "code", ml: "ML model", llm: "LLM" };
+  var ENGINE = { deterministic: "code", ml: "ML model", llm: "LLM", human: "person" };
   function agentSpans(id) { return ((data.telemetry && data.telemetry.spans) || []).filter(function (sp) { return sp.attrs && sp.attrs.agent === id; }); }
   var render = {
     agents: function (box, d) {

@@ -201,7 +201,7 @@ main().catch((err) => { $("#brief").innerHTML = `<div class="bsec">Could not loa
 
 // Agents view: switch between the agents that run the product and the ones that built it.
 const LEDE = {
-  runtime: "An orchestrator routes each claim through five specialist agents, then hands the brief to a person. Select an agent to see its trace.",
+  runtime: "An orchestrator routes each claim through five specialist agents, then hands the brief to a human adjuster. Select an agent to see its trace.",
   sdlc: "Claude Code worked through the six AI-SDLC stages to build this product. Each agent links to the document it produced in the SDLC panel.",
 };
 document.querySelectorAll(".agents [data-kind]").forEach((b) => b.addEventListener("click", () => {

@@ -48,10 +48,12 @@ def build_registry(agent: BriefAgent, trace: Trace) -> AgentRegistry:
     reg = AgentRegistry("claims-brief", orchestrator="Claims orchestrator",
                         orchestrator_role=next(a["role"] for a in agent.agents() if a["id"] == "orchestrator"))
     for a in agent.agents():
-        if a["id"] == "orchestrator" or a["kind"] != "runtime":
-            continue  # the orchestrator is the registry's centre; the human adjuster is shown on the page
+        if a["id"] == "orchestrator":
+            continue  # the orchestrator is the registry's centre
         reg.add(a["id"], a["name"], a["role"], kind="runtime", engine=a["engine"], glyph=a["glyph"],
                 depends_on=[d for d in a["depends_on"] if d != "orchestrator"], model=a.get("model"))
+    reg.set_sdlc_orchestrator("Claude Code (Opus 5.5)",
+                              "One session that ran all six AI-SDLC stages, with Ankur approving each step")
     prev = None
     for stage, name, glyph, role, doc in SDLC_AGENTS:
         x = reg.add(f"sdlc-{stage}", name, role, kind="sdlc", engine="llm", glyph=glyph,
@@ -61,7 +63,10 @@ def build_registry(agent: BriefAgent, trace: Trace) -> AgentRegistry:
         prev = x.id
     for h in agent.handoffs:
         reg.handoff(h["from"], h["to"], f"{h['claim_id']}: {h['reason']}")
-    return reg.from_trace(trace)
+    reg.from_trace(trace)
+    adj = reg.agents["adjuster"]  # a person: no spans; every queued brief waits on their decision
+    adj.status, adj.calls = "working", sum(h["to"] == "adjuster" for h in agent.handoffs)
+    return reg
 
 
 def score(pairs, agent: BriefAgent, trace: Trace, public: bool = False):

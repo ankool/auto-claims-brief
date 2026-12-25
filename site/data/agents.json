@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:54:11.836Z",
+  "generated": "2026-12-25T01:58:16.882Z",
   "product": "claims-brief",
-  "run_id": "run_a542a8d0aff7",
+  "run_id": "run_17e813b2882b",
   "badge": "SIMULATED",
   "orchestrator": {
     "id": "orchestrator",
     "name": "Claims orchestrator",
     "role": "Plans each claim's route, hands work to specialists, skips steps that cannot apply, escalates to a person",
     "status": "done",
-    "duration_ms": 53.0
+    "duration_ms": 55.0
   },
   "agents": [
     {
@@ -22,8 +22,8 @@
       "model": "rules-v1",
       "depends_on": [],
       "status": "done",
-      "started_ms": 1.0,
-      "duration_ms": 51.0,
+      "started_ms": 0.0,
+      "duration_ms": 55.0,
       "calls": 160,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -48,7 +48,7 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 49.0,
+      "duration_ms": 52.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -73,7 +73,7 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 49.0,
+      "duration_ms": 52.0,
       "calls": 53,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -97,7 +97,7 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 49.0,
+      "duration_ms": 52.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -122,8 +122,32 @@
         "documents"
       ],
       "status": "done",
-      "started_ms": 4.0,
-      "duration_ms": 48.0,
+      "started_ms": 3.0,
+      "duration_ms": 52.0,
+      "calls": 80,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 80,
+      "feeds": [
+        "adjuster"
+      ]
+    },
+    {
+      "id": "adjuster",
+      "name": "Human adjuster",
+      "role": "Approves or overrides every decision with a reason",
+      "kind": "runtime",
+      "engine": "human",
+      "glyph": "AJ",
+      "model": null,
+      "depends_on": [
+        "compliance"
+      ],
+      "status": "working",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -3186,369 +3210,375 @@
     }
   ],
   "time_by_phase": {
-    "security": 19.648,
-    "build": 43.043
+    "security": 15.955,
+    "build": 46.217
   },
   "steps": [
     {
-      "at_ms": 49.0,
+      "at_ms": 52.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_f25303bc7d49"
+      "span_id": "sp_35dedb6252a9"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 52.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_8ffd856ef303"
+      "span_id": "sp_7758bd4723a4"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 52.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_2a5a370cdcb5"
+      "span_id": "sp_2db01059c800"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 52.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_5069adbdb91f"
+      "span_id": "sp_1ba85fb9b0b9"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 52.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_8623def628bd"
+      "span_id": "sp_6015aed4b048"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 52.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ba10cb89f918"
+    },
+    {
+      "at_ms": 53.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_35a315ad94d3"
+      "span_id": "sp_0d29387a3769"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_4a4ab6c13659"
+      "span_id": "sp_4ef08d27e329"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_be4d29c6c363"
+      "span_id": "sp_d5627656fb3b"
     },
     {
-      "at_ms": 50.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_61fc9e39faf2"
-    },
-    {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_6ee1d150caa1"
+      "span_id": "sp_e54bdf26ee0a"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_797feed92f80"
+      "span_id": "sp_d970e848eda2"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_89c2712de914"
+      "span_id": "sp_6799cb9f3109"
     },
     {
-      "at_ms": 50.0,
+      "at_ms": 53.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_e27d9de79fcf"
+      "span_id": "sp_c9b48a51ce52"
     },
     {
-      "at_ms": 50.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_539c11f013e0"
-    },
-    {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_b086932f5420"
+      "span_id": "sp_fc083f6cee57"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_03824af1473e"
+      "span_id": "sp_6d68395d3706"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_cf8c72d5f0ff"
+    },
+    {
+      "at_ms": 53.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_998fdc910bff"
+      "span_id": "sp_c9f13f808413"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_295567f91a89"
+      "span_id": "sp_75c1fe28ca0c"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_cb68ea5b05fc"
+      "span_id": "sp_538c9f41444e"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 53.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_98fa74500931"
+    },
+    {
+      "at_ms": 54.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_ddb3ce0d018e"
+      "span_id": "sp_4c3a0537436c"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 54.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_cc03753c7760"
+      "span_id": "sp_07d88f7a120e"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 54.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_e633f1d43188"
+      "span_id": "sp_c84108073746"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 54.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_feace3763ec5"
+      "span_id": "sp_593fcfc50a8a"
     },
     {
-      "at_ms": 51.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_dc75fdacf35a"
-    },
-    {
-      "at_ms": 51.0,
+      "at_ms": 54.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_c9bf5aa4c14b"
+      "span_id": "sp_71537d73f86a"
     },
     {
-      "at_ms": 51.0,
+      "at_ms": 54.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_e1ce7617082f"
+      "span_id": "sp_6e9222403208"
     },
     {
-      "at_ms": 51.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_ed0e76565e3d"
-    },
-    {
-      "at_ms": 52.0,
+      "at_ms": 54.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_ca6c1f2b64c5"
+      "span_id": "sp_aad595630cd8"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 54.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_9d480942adea"
+      "span_id": "sp_8b1834a5a5b7"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 54.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_396f86872b63"
+      "span_id": "sp_6e26e46b8ddb"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 54.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_74f5d6a90af4"
+      "span_id": "sp_7f5f6d31078d"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 54.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_f67a121fbecc"
+    },
+    {
+      "at_ms": 54.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_e525c124f806"
+      "span_id": "sp_2c0dba2766dd"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_e943ce644c38"
+      "span_id": "sp_d02161cad942"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_b71fae6480e2"
+      "span_id": "sp_1bfd7eb4b526"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_eb1bb9e85fe6"
+      "span_id": "sp_3a7fa17771b1"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_5ab0a7f4008a"
+      "span_id": "sp_8f162d2ac447"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_712bb388c993"
+      "span_id": "sp_21f4cfa524fa"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_722829aa3590"
+      "span_id": "sp_ac6fdf99cfcf"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_81ba6b9154d3"
+      "span_id": "sp_1443e48fcb54"
     },
     {
-      "at_ms": 52.0,
+      "at_ms": 55.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_e02c946936ee"
+      "span_id": "sp_5f6a09723de0"
     }
-  ]
+  ],
+  "sdlc_orchestrator": {
+    "id": "sdlc_orchestrator",
+    "name": "Claude Code (Opus 5.5)",
+    "role": "One session that ran all six AI-SDLC stages, with Ankur approving each step",
+    "status": "done"
+  }
 }

@@ -33,7 +33,7 @@ AGENTS = [
      "role": "Finds missing police reports, photos and inspections before a decision"},
     {"id": "compliance", "engine": "deterministic", "glyph": "✓", "depends_on": ["coverage", "recovery", "documents"], "name": "Compliance agent", "kind": "runtime",
      "role": "Runs output guardrails: verbatim citations, human approval; blocks and reroutes on failure"},
-    {"id": "adjuster", "engine": "human", "glyph": "AJ", "depends_on": ["compliance"], "name": "Human adjuster", "kind": "human",
+    {"id": "adjuster", "engine": "human", "glyph": "AJ", "depends_on": ["compliance"], "name": "Human adjuster", "kind": "runtime",
      "role": "Approves or overrides every decision with a reason"},
 ]
 

@@ -7,14 +7,14 @@
 (function () {
   "use strict";
   var SVG = "http://www.w3.org/2000/svg";
-  var ENGINE = { deterministic: "code", ml: "ML model", llm: "LLM" };
+  var ENGINE = { deterministic: "code", ml: "ML model", llm: "LLM", human: "person" };
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x !== undefined && x !== null) n.textContent = String(x); return n; }
   function s(t, a, x) { var n = document.createElementNS(SVG, t); for (var k in a) n.setAttribute(k, a[k]); if (x !== undefined) n.textContent = String(x); return n; }
   function ms(v) { v = Number(v) || 0; return v >= 60000 ? (v / 60000).toFixed(1) + " min" : v >= 1000 ? (v / 1000).toFixed(1) + " s" : Math.round(v) + " ms"; }
   function get(u) { return fetch(u, { credentials: "omit", cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function statusText(a) {
-    if (a.status === "done") return "Done, " + ms(a.duration_ms);
-    if (a.status === "working") return "Working now";
+    if (a.status === "done") return Number(a.duration_ms) > 0 ? "Done, " + ms(a.duration_ms) : "Done";
+    if (a.status === "working") return a.engine === "human" ? "Deciding now" : "Working now";
     if (a.status === "error") return "Error";
     return "Waiting";
   }
@@ -33,7 +33,7 @@
       var stage = el("div", "av-stage"); shell.appendChild(stage);
 
       var W = 640, H = 560, cx = W / 2, cy = H / 2 - 6, R = 205;
-      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Orchestrator and agents" });
+      var svg = s("svg", { viewBox: "0 -40 " + W + " " + (H + 40), role: "group", "aria-label": "Orchestrator and agents" });
       var defs = s("defs");
       var grad = s("radialGradient", { id: "av-glow" }); grad.appendChild(s("stop", { offset: "0%", "stop-color": "#2a6fdb", "stop-opacity": ".35" })); grad.appendChild(s("stop", { offset: "100%", "stop-color": "#2a6fdb", "stop-opacity": "0" }));
       defs.appendChild(grad); svg.appendChild(defs);
@@ -55,7 +55,7 @@
         });
       });
       // orchestrator
-      var o = d.orchestrator || {};
+      var o = (kind === "sdlc" ? d.sdlc_orchestrator : d.orchestrator) || (kind === "sdlc" ? { name: "Build session", status: "done" } : {});
       var og = s("g", { "class": "av-orch" });
       og.appendChild(s("circle", { cx: cx, cy: cy, r: 54, "class": "av-orch-ring" }));
       og.appendChild(s("circle", { cx: cx, cy: cy, r: 42, "class": "av-orch-core" }));
@@ -64,7 +64,7 @@
         og.appendChild(s("circle", { cx: cx + p[0], cy: cy + p[1], r: 3, "class": "av-orch-dot" }));
       });
       og.appendChild(s("text", { x: cx, y: cy + 82, "class": "av-name", "text-anchor": "middle" }, o.name || "Orchestrator"));
-      og.appendChild(s("text", { x: cx, y: cy + 100, "class": "av-sub", "text-anchor": "middle" }, (o.status === "done" ? "Run complete, " : "Running, ") + ms(o.duration_ms)));
+      og.appendChild(s("text", { x: cx, y: cy + 100, "class": "av-sub", "text-anchor": "middle" }, kind === "sdlc" ? (o.status === "done" ? "All stages done" : "Building") : (o.status === "done" ? "Run complete, " : "Running, ") + ms(o.duration_ms)));
       svg.appendChild(og);
 
       var nodes = {};
@@ -88,13 +88,13 @@
 
         var card = el("button", "av-card " + a.status); card.type = "button";
         card.appendChild(el("b", null, a.name));
-        card.appendChild(el("span", null, statusText(a) + (a.tool_calls ? ", " + a.tool_calls + " steps" : "")));
+        card.appendChild(el("span", null, statusText(a) + (a.tool_calls ? ", " + a.tool_calls + (a.tool_calls === 1 ? " step" : " steps") : "")));
         card.addEventListener("click", go); list.appendChild(card); nodes[a.id].card = card;
       });
       function select(id) { Object.keys(nodes).forEach(function (k) { var on = k === id; nodes[k].classList.toggle("sel", on); nodes[k].card.setAttribute("aria-pressed", on ? "true" : "false"); }); }
       stage.appendChild(svg);
       var lg = el("div", "av-legend");
-      [["done", "Done"], ["working", "Working now"], ["waiting", "Waiting"]].forEach(function (p) { var x = el("span"), i = el("i", p[0]); x.appendChild(i); x.appendChild(document.createTextNode(p[1])); lg.appendChild(x); });
+      [["done", "Done"], ["working", "Working now"], ["waiting", "Waiting"]].concat(agents.some(function (a) { return a.engine === "human"; }) ? [["human", "Person decides"]] : []).forEach(function (p) { var x = el("span"), i = el("i", p[0]); x.appendChild(i); x.appendChild(document.createTextNode(p[1])); lg.appendChild(x); });
       var bx = el("span"); var bi = el("i", "badge"); bx.appendChild(bi); bx.appendChild(document.createTextNode("Steps the agent ran")); lg.appendChild(bx);
       stage.appendChild(lg);
       stage.appendChild(el("p", "av-hint", "Lines show which agent's output feeds which. Select an agent to see its trace in the side panel."));
