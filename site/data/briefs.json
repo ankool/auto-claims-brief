@@ -2933,7 +2933,7 @@
     "subrogation": {
      "opportunity": false,
      "liable_party": null,
-     "third_party_fault_share": 0.5,
+     "third_party_fault_share": 0.0,
      "expected_recovery": 0,
      "rationale": "No covered payment, so there is nothing to recover.",
      "citations": []
@@ -4110,7 +4110,7 @@
     "subrogation": {
      "opportunity": false,
      "liable_party": null,
-     "third_party_fault_share": 1.0,
+     "third_party_fault_share": 0.0,
      "expected_recovery": 0,
      "rationale": "No covered payment, so there is nothing to recover.",
      "citations": []
@@ -4494,7 +4494,7 @@
     "subrogation": {
      "opportunity": false,
      "liable_party": null,
-     "third_party_fault_share": 1.0,
+     "third_party_fault_share": 0.0,
      "expected_recovery": 0,
      "rationale": "No covered payment, so there is nothing to recover.",
      "citations": []
@@ -4672,7 +4672,7 @@
     "subrogation": {
      "opportunity": false,
      "liable_party": null,
-     "third_party_fault_share": 1.0,
+     "third_party_fault_share": 0.0,
      "expected_recovery": 0,
      "rationale": "No covered payment, so there is nothing to recover.",
      "citations": []
@@ -5412,7 +5412,7 @@
     "subrogation": {
      "opportunity": false,
      "liable_party": null,
-     "third_party_fault_share": 1.0,
+     "third_party_fault_share": 0.0,
      "expected_recovery": 0,
      "rationale": "No covered payment, so there is nothing to recover.",
      "citations": []

@@ -1,8 +1,8 @@
-"""The claims brief pipeline: extract -> coverage -> gaps -> subrogation -> brief.
+"""Multi-agent claims workflow: an orchestrator routes each claim through specialist agents
+(intake, coverage, recovery, documents, compliance) and hands every decision to a person.
 
-The flow is code-controlled (a workflow, not an open-ended agent): the model
-only extracts facts; coverage and recovery reasoning run as auditable rules
-over the cited policy wording, and a person approves every decision.
+The orchestration is code-controlled, not an open-ended agent loop: the model only extracts
+facts; coverage and recovery reasoning run as auditable rules over the cited policy wording.
 """
 from __future__ import annotations
 
@@ -20,68 +20,104 @@ GAP_TEXT = {
 }
 
 
-class BriefAgent:
+AGENTS = [
+    {"id": "orchestrator", "name": "Claims orchestrator", "kind": "runtime",
+     "role": "Plans each claim's route, hands work to specialists, skips steps that cannot apply, escalates to a person"},
+    {"id": "intake", "name": "Intake agent", "kind": "runtime",
+     "role": "Screens claim text for injected instructions and extracts ten facts into the schema (rules or Claude)"},
+    {"id": "coverage", "name": "Coverage agent", "kind": "runtime",
+     "role": "Checks the facts against the policy wording and cites each clause verbatim"},
+    {"id": "recovery", "name": "Recovery agent", "kind": "runtime",
+     "role": "Scores third-party fault and expected subrogation recovery on covered claims"},
+    {"id": "documents", "name": "Documents agent", "kind": "runtime",
+     "role": "Finds missing police reports, photos and inspections before a decision"},
+    {"id": "compliance", "name": "Compliance agent", "kind": "runtime",
+     "role": "Runs output guardrails: verbatim citations, human approval; blocks and reroutes on failure"},
+    {"id": "adjuster", "name": "Human adjuster", "kind": "human",
+     "role": "Approves or overrides every decision with a reason"},
+]
+
+
+class Orchestrator:
+    """Routes one claim through specialist agents. Code-controlled, so every route is auditable:
+    the model only extracts facts; coverage and recovery run as rules over cited wording."""
+
     def __init__(self, extractor, policy: PolicyWording | None = None):
         self.extractor = extractor
         self.policy = policy or PolicyWording()
         self.rails = build_rails(self.policy)
+        self.handoffs: list[dict] = []
+
+    def _handoff(self, claim_id, to, reason, frm="orchestrator"):
+        self.handoffs.append({"claim_id": claim_id, "from": frm, "to": to, "reason": reason})
 
     def run(self, claim: ClaimFile, trace: Trace) -> tuple[Brief, list[dict]]:
         """Returns the brief and the guardrail results recorded for this claim."""
-        ctx = {"subject": claim.claim_id}
+        cid = claim.claim_id
+        ctx = {"subject": cid}
         start = len(self.rails.log)
 
-        with trace.span("security", "guardrails.input", claim_id=claim.claim_id):
-            self.rails.run("input", claim, ctx, kind="claim")
+        with trace.span("build", "orchestrator.plan", claim_id=cid, agent="orchestrator") as plan:
+            self._handoff(cid, "intake", "new claim file")
+            with trace.span("security", "intake.screen", claim_id=cid, agent="intake"):
+                self.rails.run("input", claim, ctx, kind="claim")
+            with trace.span("build", "intake.extract", claim_id=cid, agent="intake", extractor=self.extractor.name) as sp:
+                facts, usage = self.extractor.extract(claim)
+                if usage.get("model"):
+                    sp.record_usage(model=usage["model"], input_tokens=usage["input_tokens"],
+                                    output_tokens=usage["output_tokens"], cost_usd=usage.get("cost_usd", 0.0))
 
-        with trace.span("build", "extract", claim_id=claim.claim_id, extractor=self.extractor.name) as sp:
-            facts, usage = self.extractor.extract(claim)
-            if usage.get("model"):
-                sp.record_usage(model=usage["model"], input_tokens=usage["input_tokens"],
-                                output_tokens=usage["output_tokens"], cost_usd=usage.get("cost_usd", 0.0))
+            self._handoff(cid, "coverage", "facts extracted")
+            with trace.span("build", "coverage.check", claim_id=cid, agent="coverage") as sp:
+                decision, part, reasons, clause_ids = decide_coverage(claim, facts)
+                retrieved = [c.id for c in self.policy.search(" ".join(reasons), k=3)]
+                coverage = CoverageFinding(decision=decision, coverage_part=part, reasons=reasons,
+                                           citations=[self.policy.cite(c) for c in clause_ids])
+                sp.set(decision=decision, cited=clause_ids, retrieved=retrieved)
 
-        with trace.span("build", "coverage_check", claim_id=claim.claim_id) as sp:
-            decision, part, reasons, clause_ids = decide_coverage(claim, facts)
-            retrieved = [c.id for c in self.policy.search(" ".join(reasons), k=3)]
-            coverage = CoverageFinding(
-                decision=decision, coverage_part=part, reasons=reasons,
-                citations=[self.policy.cite(c) for c in clause_ids],
-            )
-            sp.set(decision=decision, cited=clause_ids, retrieved=retrieved)
-
-        with trace.span("build", "gap_scan", claim_id=claim.claim_id) as sp:
-            gaps = [Gap(code=g, detail=GAP_TEXT[g]) for g in find_gaps(claim, facts)]
-            sp.set(gaps=[g.code for g in gaps])
-
-        with trace.span("build", "subrogation_score", claim_id=claim.claim_id) as sp:
-            share = fault_share(facts)
-            opp = decision == "covered" and share >= 0.5
-            recovery = round(facts.estimate_total * share) if opp else 0
+            if decision == "covered":
+                self._handoff(cid, "recovery", "covered payment; look for a responsible third party")
+                with trace.span("build", "recovery.score", claim_id=cid, agent="recovery") as sp:
+                    share = fault_share(facts)
+                    opp = share >= 0.5
+                    recovery = round(facts.estimate_total * share) if opp else 0
+                    sp.set(opportunity=opp, fault_share=share, expected_recovery=recovery)
+            else:
+                share, opp, recovery = 0.0, False, 0
+                self._handoff(cid, "recovery", f"skipped: {decision.replace('_', ' ')}, nothing to recover", frm="orchestrator")
             subro = SubrogationAssessment(
-                opportunity=opp,
-                liable_party="Third-party driver" if opp else None,
-                third_party_fault_share=share,
-                expected_recovery=recovery,
+                opportunity=opp, liable_party="Third-party driver" if opp else None,
+                third_party_fault_share=share, expected_recovery=recovery,
                 rationale=_subro_rationale(facts, share, decision),
                 citations=[self.policy.cite("G.1"), self.policy.cite("G.2")] if opp else [],
             )
-            sp.set(opportunity=opp, fault_share=share, expected_recovery=recovery)
 
-        brief = Brief(
-            claim_id=claim.claim_id, facts=facts, coverage=coverage, gaps=gaps,
-            subrogation=subro, next_action=_next_action(claim, coverage, gaps, subro),
-        )
-        try:
-            with trace.span("security", "guardrails.output", claim_id=claim.claim_id):
-                self.rails.run("output", brief, ctx, kind="brief")
-        except GuardrailBlocked as blocked:
-            brief.coverage = CoverageFinding(decision="needs_review", coverage_part=None,
-                                             reasons=[f"Guardrail {blocked.name} blocked: {blocked.reason} Routed to an adjuster."],
-                                             citations=[])
-            brief.next_action = "Hold decision; an adjuster must review this claim."
-        events = [{"claim_id": claim.claim_id, "guardrail": e["rail"], "verdict": e["verdict"], "reason": e["reason"]}
+            self._handoff(cid, "documents", "check what is missing before a decision")
+            with trace.span("build", "documents.gaps", claim_id=cid, agent="documents") as sp:
+                gaps = [Gap(code=g, detail=GAP_TEXT[g]) for g in find_gaps(claim, facts)]
+                sp.set(gaps=[g.code for g in gaps])
+
+            brief = Brief(claim_id=cid, facts=facts, coverage=coverage, gaps=gaps,
+                          subrogation=subro, next_action=_next_action(claim, coverage, gaps, subro))
+            self._handoff(cid, "compliance", "draft brief ready")
+            try:
+                with trace.span("security", "compliance.check", claim_id=cid, agent="compliance"):
+                    self.rails.run("output", brief, ctx, kind="brief")
+                self._handoff(cid, "adjuster", "brief queued for approval", frm="compliance")
+            except GuardrailBlocked as blocked:
+                brief.coverage = CoverageFinding(decision="needs_review", coverage_part=None,
+                                                 reasons=[f"Guardrail {blocked.name} blocked: {blocked.reason} Routed to an adjuster."],
+                                                 citations=[])
+                brief.next_action = "Hold decision; an adjuster must review this claim."
+                self._handoff(cid, "adjuster", f"escalated: {blocked.name} blocked", frm="compliance")
+            plan.set(route=[h["to"] for h in self.handoffs if h["claim_id"] == cid and not h["reason"].startswith("skipped")])
+
+        events = [{"claim_id": cid, "guardrail": e["rail"], "verdict": e["verdict"], "reason": e["reason"]}
                   for e in self.rails.log[start:]]
         return brief, events
+
+
+BriefAgent = Orchestrator  # backwards-compatible name
 
 
 def _subro_rationale(facts, share: float, decision: str) -> str:
