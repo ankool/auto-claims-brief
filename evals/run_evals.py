@@ -13,7 +13,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from agent_harness import Badge, GuardrailBlocked, SDLCRecord, Suite, Trace, export_bundle
+from agent_harness import AgentRegistry, Badge, GuardrailBlocked, SDLCRecord, Suite, Trace, export_bundle
 
 from claims_brief.brief import BriefAgent
 from claims_brief.extract import ClaudeExtractor, RuleExtractor
@@ -31,6 +31,37 @@ def _f1(tp, fp, fn):
     p = tp / (tp + fp) if tp + fp else 1.0
     r = tp / (tp + fn) if tp + fn else 1.0
     return p, r, (2 * p * r / (p + r) if p + r else 0.0)
+
+
+SDLC_AGENTS = [
+    # Build-time agents: Claude Code (Opus 5.5) working through the six stages in one session.
+    ("requirements", "Requirements agent", "RQ", "Wrote 10 requirements and the acceptance gate", "docs/sdlc/01-requirements.md"),
+    ("design", "Design agent", "DS", "Chose a code-controlled workflow; the model only extracts facts", "docs/sdlc/02-design.md"),
+    ("build", "Build agent", "BD", "Wrote the orchestrator, five specialist agents and the site", "docs/sdlc/03-build.md"),
+    ("testing", "Testing agent", "TS", "Built the synthetic data generator, holdout and stress evals", "docs/sdlc/04-testing.md"),
+    ("review", "Review agent", "RV", "Reviewed each change against the checklist", "docs/sdlc/05-review.md"),
+    ("security", "Security agent", "SC", "Threat model and four guardrails", "docs/sdlc/06-security.md"),
+]
+
+
+def build_registry(agent: BriefAgent, trace: Trace) -> AgentRegistry:
+    reg = AgentRegistry("claims-brief", orchestrator="Claims orchestrator",
+                        orchestrator_role=next(a["role"] for a in agent.agents() if a["id"] == "orchestrator"))
+    for a in agent.agents():
+        if a["id"] == "orchestrator" or a["kind"] != "runtime":
+            continue  # the orchestrator is the registry's centre; the human adjuster is shown on the page
+        reg.add(a["id"], a["name"], a["role"], kind="runtime", engine=a["engine"], glyph=a["glyph"],
+                depends_on=[d for d in a["depends_on"] if d != "orchestrator"], model=a.get("model"))
+    prev = None
+    for stage, name, glyph, role, doc in SDLC_AGENTS:
+        x = reg.add(f"sdlc-{stage}", name, role, kind="sdlc", engine="llm", glyph=glyph,
+                    depends_on=[prev] if prev else [], model="claude-opus-5-5 (Claude Code)")
+        x.status = "done"
+        x.artifacts = [{"title": doc.rsplit("/", 1)[-1], "href": GH + doc}]
+        prev = x.id
+    for h in agent.handoffs:
+        reg.handoff(h["from"], h["to"], f"{h['claim_id']}: {h['reason']}")
+    return reg.from_trace(trace)
 
 
 def score(pairs, agent: BriefAgent, trace: Trace, public: bool = False):
@@ -156,10 +187,11 @@ def main(argv=None):
     sdlc.add_gate("security", "No PII in public output", leaks == 0)
     sdlc.add_gate("security", "Every injected instruction flagged", hold_m["injection_flag_recall"][0] == 1.0)
 
+    agents = build_registry(agent, trace)
     agent.rails.alert = leaks > 0  # a block routed to a person is the rail working; only a leak is an alert
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    export_bundle(str(out), sdlc=sdlc, trace=trace, evals=[hold, stress], guardrails=agent.rails)
+    export_bundle(str(out), sdlc=sdlc, trace=trace, evals=[hold, stress], guardrails=agent.rails, agents=agents)
     write = lambda name, body: (out / name).write_text(json.dumps(body, indent=1))  # noqa: E731
     write("briefs.json", {"badge": "SIMULATED", "note": "Synthetic claims, names redacted.", "briefs": briefs})
     write("value.json", {

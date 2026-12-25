@@ -62,7 +62,7 @@ kbd { font: 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line-2);
 .eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
 h1 { font: 650 34px/1.1 var(--serif); letter-spacing: -.01em; }
 .lede { max-width: 68ch; color: var(--ink-2); font-size: 15px; margin: 10px 0 0; }
-.watch { font-weight: 600; font-size: 13px; text-decoration: none; }
+.watch { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; text-decoration: none; padding: 6px 12px; border: 1px solid var(--line, #d6dbe3); border-radius: 999px; }
 .watch:hover { text-decoration: underline; }
 .mast-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 4px; }
 
@@ -156,3 +156,11 @@ h1 { font: 650 34px/1.1 var(--serif); letter-spacing: -.01em; }
   .masthead { flex-direction: column; }
   .mast-meta { align-items: flex-start; }
 }
+
+/* agents constellation */
+.agents { margin: 28px 0; }
+.agents-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.agents-head h2 { margin: 0 0 4px; }
+.agents-head p { margin: 0; max-width: 62ch; }
+.human-note { margin: 10px 2px 0; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
+.person-dot { width: 10px; height: 10px; border-radius: 50%; background: #2f9e6e; box-shadow: 0 0 0 3px rgba(47,158,110,.2); }

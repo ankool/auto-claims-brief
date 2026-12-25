@@ -198,3 +198,22 @@ async function main() {
 }
 
 main().catch((err) => { $("#brief").innerHTML = `<div class="bsec">Could not load data: ${esc(err.message)}</div>`; });
+
+// Agents view: switch between the agents that run the product and the ones that built it.
+const LEDE = {
+  runtime: "An orchestrator routes each claim through five specialist agents, then hands the brief to a person. Select an agent to see its trace.",
+  sdlc: "Claude Code worked through the six AI-SDLC stages to build this product. Each agent links to the document it produced in the SDLC panel.",
+};
+document.querySelectorAll(".agents [data-kind]").forEach((b) => b.addEventListener("click", () => {
+  const kind = b.dataset.kind, view = document.getElementById("agentsView");
+  document.querySelectorAll(".agents [data-kind]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  document.getElementById("agentsLede").textContent = LEDE[kind];
+  view.setAttribute("data-kind", kind);
+  window.AgentsView && window.AgentsView.mount(view);
+}));
+// The video icon opens the demo inside the side panel; the plain link still works without scripts.
+document.getElementById("watchDemo")?.addEventListener("click", (e) => {
+  if (!window.AgentHarnessPanel) return;
+  e.preventDefault();
+  window.AgentHarnessPanel.open("demo");
+});

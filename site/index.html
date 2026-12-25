@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Claims Brief · cited claim briefs and subrogation finder</title>
-<meta name="claude:search" content="Demo of an AI claims workflow that turns synthetic auto insurance claim files into cited, decision-ready briefs with subrogation recovery estimates. A person browses a claim queue table, opens a brief, reads cited policy clauses and approves or overrides. A collapsible left panel shows AI SDLC stages, eval scores, telemetry and guardrails, like an observability console.">
+<meta name="claude:search" content="Demo of an AI claims workflow that turns synthetic auto insurance claim files into cited, decision-ready briefs with subrogation recovery estimates. A person browses a claim queue table, opens a brief, reads cited policy clauses and approves or overrides. An orchestrator and five specialist agents are drawn as a constellation. A collapsible right panel shows agents, AI SDLC stages, eval scores, telemetry and guardrails, like an observability console.">
 <meta name="description" content="An AI claims workflow that turns an auto claim file into a cited, decision-ready brief and finds subrogation opportunities. Synthetic data, measured evals, every decision approved by a person.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="agents-view.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,11 +26,28 @@
       <div class="mast-meta">
         <span class="badge" data-badge="SIMULATED">SIMULATED DATA</span>
         <span class="mono subtle" id="runMeta"></span>
-        <a class="watch" href="media/walkthrough.mp4">▶ Watch the 70-second walkthrough</a>
+        <a class="watch" id="watchDemo" href="media/walkthrough.mp4" aria-label="Watch the 70-second product demo">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h13v12H3z M16 10l5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Product demo · 70 s</a>
       </div>
     </header>
 
     <section class="kpis" aria-label="Headline results" id="kpis"></section>
+
+    <section class="agents" aria-labelledby="h-agents">
+      <header class="agents-head">
+        <div>
+          <h2 id="h-agents">Who does the work</h2>
+          <p class="subtle" id="agentsLede">An orchestrator routes each claim through five specialist agents, then hands the brief to a person. Select an agent to see its trace.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Which agents">
+          <button class="chip-btn" aria-pressed="true" data-kind="runtime">Running the product</button>
+          <button class="chip-btn" aria-pressed="false" data-kind="sdlc">Built the product</button>
+        </div>
+      </header>
+      <div id="agentsView" data-agents-view data-base="data/" data-kind="runtime"></div>
+      <p class="human-note"><span class="person-dot" aria-hidden="true"></span><b>Human adjuster</b> approves or overrides every brief, with a reason. No agent can close a claim.</p>
+    </section>
 
     <div class="work">
       <section class="queue card" id="queue" aria-labelledby="h-queue">
@@ -51,7 +69,7 @@
             <tbody id="rows"></tbody>
           </table>
         </div>
-        <p class="hint" id="queueHelp"><kbd>j</kbd> <kbd>k</kbd> move · <kbd>a</kbd> approve · <kbd>o</kbd> override · <kbd>[</kbd> build evidence panel</p>
+        <p class="hint" id="queueHelp"><kbd>j</kbd> <kbd>k</kbd> move · <kbd>a</kbd> approve · <kbd>o</kbd> override · <kbd>[</kbd> agents, evals and telemetry panel</p>
       </section>
 
       <section class="brief card" id="brief" aria-live="polite" aria-label="Claim brief"></section>
@@ -63,7 +81,8 @@
   </main>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="panel.js" data-base="data/" data-title="Auto Claims Brief" defer></script>
+<script src="panel.js" data-base="data/" data-title="Auto Claims Brief" data-video="media/walkthrough.mp4" data-poster="media/walkthrough-poster.jpg" defer></script>
+<script src="agents-view.js" defer></script>
 <script src="app.js" type="module"></script>
 </body>
 </html>

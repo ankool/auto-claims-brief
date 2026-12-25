@@ -13,14 +13,19 @@
   var me = document.currentScript;
   var BASE = (me && me.dataset.base) || "data/";
   var TITLE = (me && me.dataset.title) || "How this was built";
-  var KEY = "ah-panel-v2";
+  var SIDE = (me && me.dataset.side) === "left" ? "left" : "right";
+  var VIDEO = (me && me.dataset.video) || "";
+  var POSTER = (me && me.dataset.poster) || "";
+  var KEY = "ah-panel-v3";
   var SVGNS = "http://www.w3.org/2000/svg";
   var STAGE_ORDER = ["requirements", "design", "build", "testing", "review", "security"];
   var SECTIONS = [
+    { id: "agents", label: "Agents", file: "agents.json", icon: ["M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0", "M5 5l4.5 5", "M19 5l-4.5 5", "M5 19l4.5-5", "M19 19l-4.5-5"] },
     { id: "sdlc", label: "SDLC", file: "sdlc.json", icon: ["M4 6h16", "M4 12h10", "M4 18h6"] },
     { id: "evals", label: "Evals", file: "evals.json", icon: ["M5 13l4 4L19 7"] },
     { id: "telemetry", label: "Telemetry", file: "telemetry.json", icon: ["M3 12h4l3-8 4 16 3-8h4"] },
-    { id: "guardrails", label: "Guardrails", file: "guardrails.json", icon: ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"] }
+    { id: "guardrails", label: "Guardrails", file: "guardrails.json", icon: ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"] },
+    { id: "demo", label: "Demo video", file: null, icon: ["M3 6h13v12H3z", "M16 10l5-3v10l-5-3"] }
   ];
 
   function el(tag, cls, text) {
@@ -63,7 +68,64 @@
 
   var data = {}, state = { open: false, sections: {} }, nodes = {}, flags = {};
 
+  var ENGINE = { deterministic: "code", ml: "ML model", llm: "LLM" };
+  function agentSpans(id) { return ((data.telemetry && data.telemetry.spans) || []).filter(function (sp) { return sp.attrs && sp.attrs.agent === id; }); }
   var render = {
+    agents: function (box, d) {
+      if (!d) return box.appendChild(el("p", "ah-muted", "No agent record published."));
+      var o = d.orchestrator || {};
+      var orow = row(o.status, o.name || "Orchestrator", ms(o.duration_ms || 0)); box.appendChild(orow);
+      if (o.role) box.appendChild(el("p", "ah-small ah-muted", o.role));
+      var rt = (d.agents || []).filter(function (a) { return a.kind === "runtime"; });
+      var sd = (d.agents || []).filter(function (a) { return a.kind === "sdlc"; });
+      if (rt.length) {
+        box.appendChild(el("p", "ah-small ah-muted ah-subhead", "Runtime agents · whole run"));
+        var max = Math.max.apply(null, rt.map(function (a) { return a.duration_ms || 0; }).concat([1]));
+        rt.forEach(function (a) {
+          var dt = disclosure(a.status, a.name, a.status === "done" ? ms(a.duration_ms) : a.status);
+          var bar = el("div", "ah-bar"), fill = el("i", a.status === "error" ? "fail" : "");
+          fill.style.width = Math.max(1.5, (a.duration_ms || 0) / max * 100) + "%"; bar.appendChild(fill); dt.root.insertBefore(bar, dt.body);
+          dt.body.appendChild(el("p", null, a.role));
+          dt.body.appendChild(el("p", "ah-small", (ENGINE[a.engine] || a.engine) + (a.model ? " · " + a.model : "") + " · " + (a.tool_calls || a.calls || 0) + " steps" +
+            (a.tokens ? " · " + a.tokens.toLocaleString() + " tokens" : "") + (a.cost_usd ? " · $" + Number(a.cost_usd).toFixed(4) : "")));
+          if ((a.feeds || []).length) dt.body.appendChild(el("p", "ah-small", "Feeds " + a.feeds.map(function (f) { var x = (d.agents || []).filter(function (b) { return b.id === f; })[0]; return x ? x.name : f; }).join(", ")));
+          var sp = agentSpans(a.id);
+          if (sp.length) { var b2 = el("button", "ah-link", "Show trace"); b2.type = "button"; b2.addEventListener("click", function () { api.showTrace(sp, a.name); }); dt.body.appendChild(b2); }
+          box.appendChild(dt.root);
+        });
+        var tokens = rt.reduce(function (t, a) { return t + (a.tokens || 0); }, 0);
+        box.appendChild(el("p", "ah-small ah-muted", tokens ? tokens.toLocaleString() + " tokens across all agents" : "No model tokens this run: every step ran offline or as code."));
+      }
+      var ph = d.time_by_phase || {}, keys = STAGE_ORDER.filter(function (k) { return ph[k]; });
+      if (keys.length) {
+        box.appendChild(el("p", "ah-small ah-muted ah-subhead", "Where the time went"));
+        var tot = keys.reduce(function (t, k) { return t + ph[k]; }, 0), st = el("div", "ah-stack");
+        keys.forEach(function (k) { var seg = el("i"); seg.style.width = (ph[k] / tot * 100) + "%"; seg.style.background = stageColor(k); seg.title = k + " " + ms(ph[k]); st.appendChild(seg); });
+        box.appendChild(st);
+        var lg = el("div", "ah-legend"); keys.forEach(function (k) { var x = el("span"), sw = el("i"); sw.style.background = stageColor(k); x.appendChild(sw); x.appendChild(document.createTextNode(k + " " + ms(ph[k]))); lg.appendChild(x); }); box.appendChild(lg);
+      }
+      if (sd.length) {
+        box.appendChild(el("p", "ah-small ah-muted ah-subhead", "AI-SDLC agents that built this"));
+        sd.forEach(function (a) {
+          var dt = disclosure(a.status, a.name, ENGINE[a.engine] || a.engine);
+          dt.body.appendChild(el("p", null, a.role));
+          if (a.output) dt.body.appendChild(el("p", "ah-small", a.output));
+          if ((a.artifacts || []).length) { var ul = el("ul"); a.artifacts.forEach(function (x) { var li = el("li"), h = safeHref(x.href); if (h) { var l = el("a", null, x.title); l.href = h; li.appendChild(l); } else li.textContent = x.title; ul.appendChild(li); }); dt.body.appendChild(ul); }
+          box.appendChild(dt.root);
+        });
+      }
+      var steps = (d.steps || []).slice(-6).reverse();
+      if (steps.length) {
+        box.appendChild(el("p", "ah-small ah-muted ah-subhead", "Latest steps"));
+        steps.forEach(function (x) { var r = row(x.status, x.agent_name + " · " + x.step, ms(x.at_ms)); box.appendChild(r); });
+      }
+    },
+    demo: function (box) {
+      if (!VIDEO) { box.appendChild(el("p", "ah-muted", "Walkthrough video coming soon.")); return; }
+      var v = document.createElement("video"); v.controls = true; v.preload = "metadata"; v.playsInline = true; v.className = "ah-video";
+      var h = safeHref(VIDEO); if (h) v.src = h; var p = safeHref(POSTER); if (p) v.poster = p;
+      box.appendChild(v); box.appendChild(el("p", "ah-small ah-muted", "Product walkthrough, captioned. Recorded from this page."));
+    },
     sdlc: function (box, d) {
       if (!d) return box.appendChild(el("p", "ah-muted", "Not published yet."));
       (d.stages || []).forEach(function (st, i) {
@@ -111,7 +173,9 @@
        ["Tokens", ((t.input_tokens || 0) + (t.output_tokens || 0)).toLocaleString()], ["Cost", "$" + Number(t.cost_usd || 0).toFixed(3)], ["Errors", t.errors || 0]]
         .forEach(function (p) { var c = el("div", "ah-kpi"); c.appendChild(el("b", null, p[1])); c.appendChild(el("span", null, p[0])); k.appendChild(c); });
       box.appendChild(k);
-      box.appendChild(waterfall(d.spans));
+      var runWf = el("details", "ah-disc ah-runwf"); runWf.open = true;
+      var rs = el("summary"); rs.appendChild(row("ok", "Pipeline run waterfall", d.spans.length + " steps")); runWf.appendChild(rs);
+      runWf.appendChild(waterfall(d.spans)); box.appendChild(runWf);
     },
     guardrails: function (box, d) {
       if (!d) return box.appendChild(el("p", "ah-muted", "Not published yet."));
@@ -201,7 +265,7 @@
 
   function build() {
     load();
-    document.body.classList.add("ah-has-panel");
+    document.body.classList.add("ah-has-panel"); document.body.classList.add("ah-side-" + SIDE);
     var panel = el("nav", "ah-panel"); panel.id = "ah-panel"; panel.setAttribute("aria-label", TITLE);
     var top = el("div", "ah-top");
     var toggle = el("button", "ah-iconbtn"); toggle.type = "button"; toggle.setAttribute("aria-controls", "ah-panel");
@@ -228,7 +292,7 @@
       sec.appendChild(head); sec.appendChild(body); scroll.appendChild(sec);
       nodes.sec[s.id] = { root: sec, head: head, body: body, badge: bslot };
       head.addEventListener("click", function () { setSection(s.id, sec.getAttribute("data-open") === "false"); });
-      setSection(s.id, state.sections[s.id] !== false);
+      setSection(s.id, state.sections[s.id] !== undefined ? state.sections[s.id] : (s.id !== "steps"));
     });
 
     toggle.addEventListener("click", function () { setOpen(!state.open); });
@@ -242,7 +306,8 @@
     setOpen(state.open);
 
     Promise.all(SECTIONS.map(function (s) {
-      return fetch(BASE + s.file, { credentials: "omit", cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      if (!s.file) return Promise.resolve(null);
+    return fetch(BASE + s.file, { credentials: "omit", cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     })).then(function (res) {
       SECTIONS.forEach(function (s, i) {
         data[s.id] = res[i]; var n = nodes.sec[s.id]; n.body.textContent = "";
@@ -261,13 +326,14 @@
     });
   }
 
-  window.AgentHarnessPanel = {
+  var api = window.AgentHarnessPanel = {
     open: function (section) { setOpen(true, section); },
     close: function () { setOpen(false); },
     showTrace: function (spans, label) {
       var n = nodes.sec && nodes.sec.telemetry; if (!n) return;
       var old = n.body.querySelector(".ah-item-trace"); if (old) old.remove();
       var box = el("div", "ah-item-trace"); box.appendChild(waterfall(spans, label || "Selected item")); n.body.insertBefore(box, n.body.firstChild);
+      var runWf = n.body.querySelector(".ah-runwf"); if (runWf) runWf.open = false;   // keep the panel short while an item trace shows
       setOpen(true, "telemetry");
     }
   };

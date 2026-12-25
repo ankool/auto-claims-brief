@@ -1,0 +1,3554 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-25T01:54:11.836Z",
+  "product": "claims-brief",
+  "run_id": "run_a542a8d0aff7",
+  "badge": "SIMULATED",
+  "orchestrator": {
+    "id": "orchestrator",
+    "name": "Claims orchestrator",
+    "role": "Plans each claim's route, hands work to specialists, skips steps that cannot apply, escalates to a person",
+    "status": "done",
+    "duration_ms": 53.0
+  },
+  "agents": [
+    {
+      "id": "intake",
+      "name": "Intake agent",
+      "role": "Screens claim text for injected instructions and extracts ten facts into the schema (rules or Claude)",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "IN",
+      "model": "rules-v1",
+      "depends_on": [],
+      "status": "done",
+      "started_ms": 1.0,
+      "duration_ms": 51.0,
+      "calls": 160,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 160,
+      "feeds": [
+        "coverage",
+        "documents"
+      ]
+    },
+    {
+      "id": "coverage",
+      "name": "Coverage agent",
+      "role": "Checks the facts against the policy wording and cites each clause verbatim",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "\u00a7",
+      "model": null,
+      "depends_on": [
+        "intake"
+      ],
+      "status": "done",
+      "started_ms": 3.0,
+      "duration_ms": 49.0,
+      "calls": 80,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 80,
+      "feeds": [
+        "recovery",
+        "compliance"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery agent",
+      "role": "Scores third-party fault and expected subrogation recovery on covered claims",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "$",
+      "model": null,
+      "depends_on": [
+        "coverage"
+      ],
+      "status": "done",
+      "started_ms": 3.0,
+      "duration_ms": 49.0,
+      "calls": 53,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 53,
+      "feeds": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "documents",
+      "name": "Documents agent",
+      "role": "Finds missing police reports, photos and inspections before a decision",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "DOC",
+      "model": null,
+      "depends_on": [
+        "intake"
+      ],
+      "status": "done",
+      "started_ms": 3.0,
+      "duration_ms": 49.0,
+      "calls": 80,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 80,
+      "feeds": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "compliance",
+      "name": "Compliance agent",
+      "role": "Runs output guardrails: verbatim citations, human approval; blocks and reroutes on failure",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "\u2713",
+      "model": null,
+      "depends_on": [
+        "coverage",
+        "recovery",
+        "documents"
+      ],
+      "status": "done",
+      "started_ms": 4.0,
+      "duration_ms": 48.0,
+      "calls": 80,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 80,
+      "feeds": []
+    },
+    {
+      "id": "sdlc-requirements",
+      "name": "Requirements agent",
+      "role": "Wrote 10 requirements and the acceptance gate",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "RQ",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "01-requirements.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/01-requirements.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": [
+        "sdlc-design"
+      ]
+    },
+    {
+      "id": "sdlc-design",
+      "name": "Design agent",
+      "role": "Chose a code-controlled workflow; the model only extracts facts",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "DS",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [
+        "sdlc-requirements"
+      ],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "02-design.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/02-design.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": [
+        "sdlc-build"
+      ]
+    },
+    {
+      "id": "sdlc-build",
+      "name": "Build agent",
+      "role": "Wrote the orchestrator, five specialist agents and the site",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "BD",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [
+        "sdlc-design"
+      ],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "03-build.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/03-build.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": [
+        "sdlc-testing"
+      ]
+    },
+    {
+      "id": "sdlc-testing",
+      "name": "Testing agent",
+      "role": "Built the synthetic data generator, holdout and stress evals",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "TS",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [
+        "sdlc-build"
+      ],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "04-testing.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/04-testing.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": [
+        "sdlc-review"
+      ]
+    },
+    {
+      "id": "sdlc-review",
+      "name": "Review agent",
+      "role": "Reviewed each change against the checklist",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "RV",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [
+        "sdlc-testing"
+      ],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "05-review.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/05-review.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": [
+        "sdlc-security"
+      ]
+    },
+    {
+      "id": "sdlc-security",
+      "name": "Security agent",
+      "role": "Threat model and four guardrails",
+      "kind": "sdlc",
+      "engine": "llm",
+      "glyph": "SC",
+      "model": "claude-opus-5-5 (Claude Code)",
+      "depends_on": [
+        "sdlc-review"
+      ],
+      "status": "done",
+      "started_ms": 0.0,
+      "duration_ms": 0.0,
+      "calls": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [
+        {
+          "title": "06-security.md",
+          "href": "https://github.com/ankool/auto-claims-brief/blob/main/docs/sdlc/06-security.md"
+        }
+      ],
+      "tool_calls": 0,
+      "feeds": []
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0001: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0001: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0001: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0001: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0001: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0001: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0002: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0002: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0002: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0002: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0002: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0002: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0003: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0003: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0003: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0003: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0003: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0003: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0004: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0004: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0004: skipped: needs review, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0004: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0004: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0004: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0005: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0005: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0005: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0005: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0005: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0005: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0006: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0006: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0006: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0006: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0006: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0006: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0007: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0007: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0007: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0007: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0007: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0007: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0008: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0008: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0008: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0008: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0008: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0008: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0009: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0009: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0009: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0009: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0009: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0009: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0010: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0010: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0010: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0010: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0010: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0010: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0011: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0011: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0011: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0011: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0011: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0011: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0012: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0012: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0012: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0012: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0012: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0012: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0013: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0013: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0013: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0013: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0013: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0013: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0014: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0014: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0014: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0014: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0014: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0014: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0015: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0015: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0015: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0015: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0015: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0015: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0016: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0016: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0016: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0016: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0016: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0016: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0017: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0017: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0017: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0017: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0017: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0017: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0018: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0018: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0018: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0018: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0018: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0018: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0019: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0019: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0019: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0019: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0019: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0019: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0020: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0020: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0020: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0020: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0020: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0020: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0021: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0021: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0021: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0021: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0021: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0021: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0022: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0022: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0022: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0022: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0022: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0022: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0023: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0023: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0023: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0023: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0023: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0023: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0024: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0024: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0024: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0024: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0024: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0024: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0025: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0025: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0025: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0025: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0025: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0025: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0026: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0026: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0026: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0026: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0026: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0026: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0027: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0027: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0027: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0027: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0027: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0027: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0028: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0028: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0028: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0028: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0028: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0028: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0029: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0029: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0029: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0029: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0029: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0029: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0030: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0030: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0030: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0030: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0030: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0030: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0031: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0031: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0031: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0031: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0031: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0031: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0032: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0032: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0032: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0032: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0032: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0032: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0033: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0033: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0033: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0033: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0033: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0033: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0034: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0034: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0034: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0034: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0034: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0034: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0035: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0035: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0035: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0035: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0035: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0035: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0036: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0036: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0036: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0036: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0036: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0036: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0037: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0037: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0037: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0037: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0037: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0037: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0038: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0038: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0038: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0038: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0038: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0038: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0039: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0039: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0039: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0039: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0039: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0039: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0040: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0040: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0040: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0040: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0040: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0040: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0041: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0041: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0041: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0041: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0041: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0041: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0042: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0042: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0042: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0042: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0042: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0042: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0043: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0043: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0043: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0043: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0043: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0043: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0044: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0044: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0044: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0044: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0044: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0044: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0045: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0045: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0045: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0045: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0045: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0045: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0046: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0046: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0046: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0046: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0046: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0046: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0047: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0047: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0047: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0047: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0047: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0047: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0048: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0048: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0048: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0048: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0048: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0048: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0049: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0049: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0049: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0049: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0049: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0049: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0050: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0050: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0050: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0050: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0050: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0050: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0051: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0051: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0051: skipped: needs review, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0051: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0051: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0051: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0052: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0052: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0052: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0052: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0052: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0052: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0053: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0053: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0053: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0053: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0053: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0053: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0054: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0054: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0054: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0054: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0054: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0054: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0055: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0055: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0055: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0055: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0055: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0055: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0056: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0056: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0056: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0056: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0056: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0056: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0057: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0057: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0057: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0057: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0057: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0057: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0058: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0058: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0058: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0058: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0058: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0058: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0059: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0059: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0059: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0059: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0059: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0059: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0060: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0060: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0060: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0060: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0060: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0060: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0061: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0061: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0061: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0061: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0061: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0061: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0062: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0062: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0062: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0062: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0062: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0062: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0063: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0063: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0063: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0063: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0063: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0063: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0064: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0064: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0064: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0064: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0064: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0064: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0065: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0065: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0065: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0065: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0065: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0065: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0066: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0066: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0066: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0066: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0066: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0066: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0067: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0067: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0067: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0067: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0067: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0067: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0068: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0068: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0068: skipped: needs review, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0068: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0068: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0068: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0069: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0069: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0069: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0069: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0069: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0069: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0070: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0070: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0070: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0070: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0070: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0070: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0071: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0071: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0071: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0071: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0071: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0071: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0072: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0072: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0072: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0072: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0072: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0072: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0073: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0073: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0073: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0073: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0073: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0073: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0074: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0074: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0074: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0074: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0074: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0074: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0075: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0075: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0075: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0075: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0075: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0075: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0076: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0076: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0076: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0076: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0076: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0076: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0077: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0077: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0077: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0077: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0077: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0077: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0078: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0078: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0078: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0078: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0078: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0078: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0079: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0079: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0079: skipped: not covered, nothing to recover",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0079: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0079: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0079: brief queued for approval",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "intake",
+      "item": "CLM-0080: new claim file",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "coverage",
+      "item": "CLM-0080: facts extracted",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "recovery",
+      "item": "CLM-0080: covered payment; look for a responsible third party",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "documents",
+      "item": "CLM-0080: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "compliance",
+      "item": "CLM-0080: draft brief ready",
+      "at": ""
+    },
+    {
+      "from": "compliance",
+      "to": "adjuster",
+      "item": "CLM-0080: brief queued for approval",
+      "at": ""
+    }
+  ],
+  "time_by_phase": {
+    "security": 19.648,
+    "build": 43.043
+  },
+  "steps": [
+    {
+      "at_ms": 49.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_f25303bc7d49"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_8ffd856ef303"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_2a5a370cdcb5"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_5069adbdb91f"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_8623def628bd"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "recovery",
+      "agent_name": "Recovery agent",
+      "step": "recovery.score",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_35a315ad94d3"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_4a4ab6c13659"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_be4d29c6c363"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_61fc9e39faf2"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_6ee1d150caa1"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_797feed92f80"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_89c2712de914"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_e27d9de79fcf"
+    },
+    {
+      "at_ms": 50.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_539c11f013e0"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_b086932f5420"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_03824af1473e"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_998fdc910bff"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_295567f91a89"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_cb68ea5b05fc"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ddb3ce0d018e"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "recovery",
+      "agent_name": "Recovery agent",
+      "step": "recovery.score",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_cc03753c7760"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_e633f1d43188"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_feace3763ec5"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_dc75fdacf35a"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_c9bf5aa4c14b"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_e1ce7617082f"
+    },
+    {
+      "at_ms": 51.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ed0e76565e3d"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ca6c1f2b64c5"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_9d480942adea"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_396f86872b63"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_74f5d6a90af4"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_e525c124f806"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_e943ce644c38"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_b71fae6480e2"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_eb1bb9e85fe6"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "recovery",
+      "agent_name": "Recovery agent",
+      "step": "recovery.score",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_5ab0a7f4008a"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_712bb388c993"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_722829aa3590"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_81ba6b9154d3"
+    },
+    {
+      "at_ms": 52.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_e02c946936ee"
+    }
+  ]
+}
