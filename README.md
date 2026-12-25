@@ -7,7 +7,10 @@ Every brief has facts with sources, a coverage position that quotes the policy w
 still missing, and the recovery opportunity.
 
 > Personal project. Synthetic claims and a synthetic policy wording only; no real people, insurers or
-> employer material. Figures marked **SIMULATED** are not measured outcomes.
+> employer material. Every score, dollar figure and post-decision event below comes from synthetic data,
+> so it is simulated, not a measured outcome.
+
+Live demo: https://ankool.github.io/auto-claims-brief/
 
 ## Watch it
 [![Walkthrough, 1 min 46 s](site/media/walkthrough-poster.jpg)](site/media/walkthrough.mp4)
@@ -23,8 +26,8 @@ Adjusters read the FNOL, police report, estimate and policy wording by hand. US 
 recover about 37 times what the bottom fifth do (Bisco and Fier, NAIC Journal). Recovery is decided
 by whether someone spots it early, with the right clause and the right facts.
 
-## Latest eval scores (holdout gate) `SIMULATED`
-Run `python -m evals.run_evals` to reproduce. 80 unseen synthetic claims, seed 2027. Real code, synthetic data, so the shared badge rule labels these SIMULATED.
+## Latest eval scores (holdout gate)
+Run `python -m evals.run_evals` to reproduce. 80 unseen synthetic claims, seed 2027.
 
 | Metric | Score | Threshold |
 |---|---|---|
@@ -43,13 +46,13 @@ pipeline is wired correctly. The **stress suite** (every FNOL rewritten with sla
 test: rules fall to 0.84 coverage accuracy there, which is the case for the Claude extractor.
 See [docs/sdlc/04-testing.md](docs/sdlc/04-testing.md).
 
-## Value map `SIMULATED`
+## Value map
 Expected recovery found: about $1.6M per 1,000 synthetic claims (expected, not collected).
 Adjuster time saved assumes 18 minutes per claim; not measured.
 
 ## Claim lifecycle and personas
 `reported → triaged → investigating → awaiting approval → approved or denied → paid → closed`, with
-appeal, appraisal, subrogation arbitration and litigation as **SIMULATED** branches after a decision.
+appeal, appraisal, subrogation arbitration and litigation as illustrative branches after a decision.
 The page has a "Viewing as" switcher for nine seats (customer, agent or broker, desk adjuster, SIU analyst,
 claims supervisor, claims manager, subrogation specialist, defense counsel, auditor), and Approve is off
 for anyone below the claim's authority tier (adjuster up to $7,500, supervisor up to $15,000 and every
@@ -77,7 +80,7 @@ cited clauses, so every decision can be explained to a policyholder, examiner or
 | 6. Security and governance | [docs/sdlc/06-security.md](docs/sdlc/06-security.md) |
 
 The demo page (`site/`) shows the same evidence in a collapsible right panel: agents, SDLC stages, evals,
-telemetry and guardrails, each badged LIVE, MEASURED or SIMULATED.
+telemetry and guardrails, each with a badge for where its numbers come from.
 
 ## Run it
 ```
