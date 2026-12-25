@@ -104,3 +104,4 @@ body.ah-has-panel.ah-side-right.ah-open{padding-left:0;padding-right:var(--ah-w)
 .ah-link:hover{text-decoration:underline}
 .ah-video{width:100%;border-radius:8px;border:1px solid var(--ah-line);background:#000;aspect-ratio:16/9}
 @media print{body.ah-has-panel.ah-side-right{padding-right:0!important}}
+.ah-datanote{margin:6px 0 0;font-weight:600;color:var(--ah-fg,inherit)}

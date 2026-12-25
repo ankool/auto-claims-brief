@@ -16,6 +16,7 @@
   var SIDE = (me && me.dataset.side) === "left" ? "left" : "right";
   var VIDEO = (me && me.dataset.video) || "";
   var POSTER = (me && me.dataset.poster) || "";
+  var NOTE = (me && me.dataset.note) || "";
   var KEY = "ah-panel-v3";
   var SVGNS = "http://www.w3.org/2000/svg";
   var STAGE_ORDER = ["requirements", "design", "build", "testing", "review", "security"];
@@ -148,7 +149,7 @@
       var suites = (d && d.suites) || [];
       if (!suites.length) return box.appendChild(el("p", "ah-muted", "No eval runs published."));
       suites.forEach(function (s) {
-        var h = el("div", "ah-row"); h.appendChild(el("span", "ah-grow", s.suite)); var b = badge(s.badge); if (b) h.appendChild(b);
+        var h = el("div", "ah-row"); h.appendChild(el("span", "ah-grow", s.suite)); 
         box.appendChild(h);
         box.appendChild(el("div", "ah-small ah-muted ah-mono", s.run_id + " · " + String(s.git_sha).slice(0, 7) + " · " + String(s.timestamp).slice(0, 16).replace("T", " ") + "Z"));
         (s.cases || []).forEach(function (c) {
@@ -166,7 +167,7 @@
     },
     telemetry: function (box, d) {
       if (!d || !d.spans) return box.appendChild(el("p", "ah-muted", "No telemetry published."));
-      var h = el("div", "ah-row"); h.appendChild(el("span", "ah-grow ah-mono", d.run_id || "run")); var b = badge(d.badge); if (b) h.appendChild(b); box.appendChild(h);
+      var h = el("div", "ah-row"); h.appendChild(el("span", "ah-grow ah-mono", d.run_id || "run")); box.appendChild(h);
       var durs = d.spans.map(function (s) { return s.duration_ms; }), t = (d.summary && d.summary.totals) || {};
       var k = el("div", "ah-kpis");
       [["p50 step", ms(quantile(durs, .5))], ["p95 step", ms(quantile(durs, .95))], ["Steps", d.spans.length],
@@ -276,9 +277,10 @@
     var scroll = el("div", "ah-scroll"); panel.appendChild(scroll);
     var foot = el("div", "ah-foot");
     foot.appendChild(document.createTextNode("Press ")); foot.appendChild(el("span", "ah-kbd", "["));
-    foot.appendChild(document.createTextNode(" to toggle. Static files only, no trackers. MEASURED: real run on public data. SIMULATED: synthetic. LIVE: computed in your browser."));
+    foot.appendChild(document.createTextNode(" to toggle. Static files only, no trackers."));
+    var dnote = el("p", "ah-datanote"); foot.appendChild(dnote);
     panel.appendChild(foot);
-    nodes = { toggle: toggle, sec: {}, rail: {}, sub: sub };
+    nodes = { toggle: toggle, sec: {}, rail: {}, sub: sub, note: dnote };
 
     SECTIONS.forEach(function (s) {
       var rb = el("button", "ah-iconbtn"); rb.type = "button"; rb.setAttribute("aria-label", s.label); rb.title = s.label;
@@ -312,9 +314,9 @@
       SECTIONS.forEach(function (s, i) {
         data[s.id] = res[i]; var n = nodes.sec[s.id]; n.body.textContent = "";
         try { render[s.id](n.body, res[i]); } catch (err) { n.body.appendChild(el("p", "ah-muted", "Could not render " + s.file + ".")); }
-        var bd = s.id === "evals" ? ((res[i] && res[i].suites && res[i].suites[0]) || {}).badge : res[i] && res[i].badge;
-        var bb = badge(bd); if (bb) n.badge.appendChild(bb);
       });
+      // One data note for the whole panel, set by the page (data-note); badges stay in the JSON only.
+      nodes.note.textContent = NOTE; nodes.note.hidden = !NOTE;
       // Report-only suites (meta.gate === false) never raise the dot.
       var evalFail = ((data.evals && data.evals.suites) || []).some(function (s) { return s.passed === false && !(s.meta && s.meta.gate === false); });
       // guardrails.json may set a top-level "alert" boolean; otherwise any block raises the dot.
