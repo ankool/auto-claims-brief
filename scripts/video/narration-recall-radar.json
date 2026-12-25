@@ -1,0 +1,46 @@
+{
+ "voice": "Ava (Premium)",
+ "rate": 178,
+ "scenes": [
+  {
+   "id": "01-title",
+   "text": "Recall Radar. Early warning of vehicle defects."
+  },
+  {
+   "id": "02-kpis",
+   "text": "Nineteen percent of its alerts led to a recall within three years, against fourteen percent for raw counts."
+  },
+  {
+   "id": "03-agents",
+   "text": "A run orchestrator starts nine agents, and each says how it works: code, an ML model, or an LLM. Select one, and its trace opens in the side panel."
+  },
+  {
+   "id": "04-sdlc",
+   "text": "Six AI-SDLC agents built it, with a person approving each gate."
+  },
+  {
+   "id": "05-score",
+   "text": "Each year's model trained only on what was known before that year, so the test never sees the future."
+  },
+  {
+   "id": "06-watch",
+   "text": "New signals with no recall yet, scored the same way for every manufacturer."
+  },
+  {
+   "id": "07-brief",
+   "text": "Each signal gets a brief, and every claim cites the complaints it rests on."
+  },
+  {
+   "id": "08-decide",
+   "text": "Nothing decides itself. An engineer investigates or dismisses, with a reason."
+  },
+  {
+   "id": "09-panel",
+   "text": "Evals gate every release, and seven guardrails check every brief, from redaction to neutral language."
+  },
+  {
+   "id": "10-end",
+   "text": "Earlier signals. Cited evidence. A person decides."
+  }
+ ]
+}

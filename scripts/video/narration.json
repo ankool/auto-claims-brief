@@ -1,0 +1,20 @@
+{
+ "voice": "Ava (Premium)",
+ "rate": 178,
+ "note": "One line per scene; each must fit its scene length in seconds. Generated with macOS say, then mixed under the captions.",
+ "scenes": [
+  {"id": "01-title", "sec": 4.5, "text": "Auto Claims Brief. A claim, from the first report to a cited decision."},
+  {"id": "02-agents", "sec": 10.0, "text": "An orchestrator routes every claim through six specialist agents, then hands the brief to a person. The product itself was built by AI-SDLC agents, one per stage."},
+  {"id": "03-report", "sec": 10.6, "text": "A customer reports a claim: what happened, the other driver, the police report, and photos. The intake agent checks the file before it's sent, and the photos never leave the device."},
+  {"id": "04-submit", "sec": 11.6, "text": "On submit, the agents run right in the browser: documents, coverage with a cited clause, recovery, triage, and compliance. The customer sees where the claim is, and what would speed it up."},
+  {"id": "05-adjuster", "sec": 7.0, "text": "The desk adjuster's queue holds claims within their seventy-five-hundred-dollar authority."},
+  {"id": "06-citation", "sec": 9.7, "text": "Every coverage position quotes the policy word for word. And with an identified driver fully at fault, the whole estimate can be recovered."},
+  {"id": "07-siu", "sec": 10.8, "text": "Triage sends staged-loss patterns to special investigations, with the signals that decided it. Authority is enforced: this one needs a supervisor."},
+  {"id": "08-injection", "sec": 7.4, "text": "This claim hides an instruction to approve itself. It's flagged, and treated as evidence, never obeyed."},
+  {"id": "09-override", "sec": 6.8, "text": "Nothing decides itself. A person approves, or overrides with a reason."},
+  {"id": "10-after", "sec": 7.6, "text": "After a decision come subrogation, arbitration, appeals and suits, shown as simulated case states."},
+  {"id": "11-panel", "sec": 9.8, "text": "The side panel shows the agents, the six SDLC stages, and the release gates, including a stress test reported honestly."},
+  {"id": "12-trace", "sec": 6.0, "text": "And every claim leaves a trace, step by step."},
+  {"id": "13-end", "sec": 4.5, "text": "Cited briefs. Found recoveries. A person decides."}
+ ]
+}
