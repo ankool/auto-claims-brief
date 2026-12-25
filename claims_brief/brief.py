@@ -21,19 +21,19 @@ GAP_TEXT = {
 
 
 AGENTS = [
-    {"id": "orchestrator", "name": "Claims orchestrator", "kind": "runtime",
+    {"id": "orchestrator", "engine": "deterministic", "glyph": "OR", "depends_on": [], "name": "Claims orchestrator", "kind": "runtime",
      "role": "Plans each claim's route, hands work to specialists, skips steps that cannot apply, escalates to a person"},
-    {"id": "intake", "name": "Intake agent", "kind": "runtime",
+    {"id": "intake", "engine": "deterministic", "glyph": "IN", "depends_on": ["orchestrator"], "name": "Intake agent", "kind": "runtime",
      "role": "Screens claim text for injected instructions and extracts ten facts into the schema (rules or Claude)"},
-    {"id": "coverage", "name": "Coverage agent", "kind": "runtime",
+    {"id": "coverage", "engine": "deterministic", "glyph": "§", "depends_on": ["intake"], "name": "Coverage agent", "kind": "runtime",
      "role": "Checks the facts against the policy wording and cites each clause verbatim"},
-    {"id": "recovery", "name": "Recovery agent", "kind": "runtime",
+    {"id": "recovery", "engine": "deterministic", "glyph": "$", "depends_on": ["coverage"], "name": "Recovery agent", "kind": "runtime",
      "role": "Scores third-party fault and expected subrogation recovery on covered claims"},
-    {"id": "documents", "name": "Documents agent", "kind": "runtime",
+    {"id": "documents", "engine": "deterministic", "glyph": "DOC", "depends_on": ["intake"], "name": "Documents agent", "kind": "runtime",
      "role": "Finds missing police reports, photos and inspections before a decision"},
-    {"id": "compliance", "name": "Compliance agent", "kind": "runtime",
+    {"id": "compliance", "engine": "deterministic", "glyph": "✓", "depends_on": ["coverage", "recovery", "documents"], "name": "Compliance agent", "kind": "runtime",
      "role": "Runs output guardrails: verbatim citations, human approval; blocks and reroutes on failure"},
-    {"id": "adjuster", "name": "Human adjuster", "kind": "human",
+    {"id": "adjuster", "engine": "human", "glyph": "AJ", "depends_on": ["compliance"], "name": "Human adjuster", "kind": "human",
      "role": "Approves or overrides every decision with a reason"},
 ]
 
@@ -47,6 +47,16 @@ class Orchestrator:
         self.policy = policy or PolicyWording()
         self.rails = build_rails(self.policy)
         self.handoffs: list[dict] = []
+
+    def agents(self) -> list[dict]:
+        """The registry for this run: intake is an LLM agent only when the Claude extractor runs."""
+        out = [dict(a) for a in AGENTS]
+        llm = getattr(self.extractor, "name", "").startswith("claude")
+        for a in out:
+            if a["id"] == "intake":
+                a["engine"] = "llm" if llm else "deterministic"
+                a["model"] = getattr(self.extractor, "model", None) if llm else getattr(self.extractor, "name", None)
+        return out
 
     def _handoff(self, claim_id, to, reason, frm="orchestrator"):
         self.handoffs.append({"claim_id": claim_id, "from": frm, "to": to, "reason": reason})
