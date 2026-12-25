@@ -1,6 +1,6 @@
 # Walkthrough video
 
-`site/media/walkthrough.mp4`: a 70-second captioned product demo (1920x1080, 30 fps) recorded from the demo page.
+`site/media/walkthrough.mp4`: a 1 min 46 s captioned product demo (13 scenes) (1920x1080, 30 fps) recorded from the demo page.
 Synthetic data; no real customers.
 
 ```
