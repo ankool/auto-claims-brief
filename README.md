@@ -10,10 +10,12 @@ still missing, and the recovery opportunity.
 > employer material. Figures marked **SIMULATED** are not measured outcomes.
 
 ## Watch it
-[![70-second walkthrough](site/media/walkthrough-poster.jpg)](site/media/walkthrough.mp4)
+[![Walkthrough, 1 min 46 s](site/media/walkthrough-poster.jpg)](site/media/walkthrough.mp4)
 
-A captioned product demo of one adjuster's path: queue, brief, cited clause, recovery, an injection
-attempt, an override with a reason, and the build evidence panel. Synthetic data; no real customers.
+A captioned product demo: the orchestrator and its agents, a customer reporting a claim with photos, the
+adjuster's cited brief and recovery, special-investigations triage with authority limits, an injection
+attempt, an override with a reason, simulated arbitration after a decision, and the evals panel.
+Synthetic data; no real customers.
 
 ## The business problem
 Adjusters read the FNOL, police report, estimate and policy wording by hand. US insurers recovered

@@ -6,7 +6,9 @@ import path from "node:path";
 
 // Needs playwright-core (npm i playwright-core) and a local Chrome; serve site/ first.
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright-core");
+let pw;
+try { pw = require("playwright-core"); } catch { pw = require("playwright"); }
+const { chromium } = pw;
 
 const [url, outDir] = process.argv.slice(2);
 const PREVIEW = process.argv.includes("--preview");
@@ -18,7 +20,7 @@ const OVERLAY_CSS = `
 #rec-cursor{position:fixed;z-index:99999;left:0;top:0;width:22px;height:22px;pointer-events:none;transform:translate(-3px,-2px)}
 #rec-cursor svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 #rec-click{position:fixed;z-index:99998;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #215f9a;opacity:0;pointer-events:none}
-#rec-cap{position:fixed;z-index:99997;left:50%;bottom:34px;transform:translateX(-50%);max-width:980px;width:max-content;
+#rec-cap{position:fixed;z-index:99997;pointer-events:none;left:50%;bottom:34px;transform:translateX(-50%);max-width:980px;width:max-content;
   background:rgba(22,24,29,.94);color:#fff;font:500 22px/1.35 Inter,system-ui,sans-serif;padding:14px 22px 14px 18px;border-radius:10px;
   display:flex;gap:14px;align-items:baseline;box-shadow:0 8px 30px rgba(0,0,0,.18);letter-spacing:-.005em}
 #rec-cap b{font:600 13px/1 "JetBrains Mono",monospace;color:#7fb0e3;letter-spacing:.06em;white-space:nowrap}
@@ -54,7 +56,11 @@ class Rec {
   }
   async cursor(x, y) {
     this.x = x; this.y = y;
-    await this.page.evaluate(([x, y]) => { const c = document.getElementById("rec-cursor"); c.style.left = x + "px"; c.style.top = y + "px"; }, [x, y]);
+    await this.page.evaluate(([x, y]) => {
+      // a modal dialog sits in the top layer, so the overlay has to live inside it while it is open
+      const host = document.querySelector("dialog[open]") || document.body;
+      for (const id of ["rec-click", "rec-cursor", "rec-cap"]) { const n = document.getElementById(id); if (n.parentNode !== host) host.append(n); }
+      const c = document.getElementById("rec-cursor"); c.style.left = x + "px"; c.style.top = y + "px"; }, [x, y]);
     await this.page.mouse.move(x, y);
   }
   async box(sel) {
@@ -91,6 +97,10 @@ class Rec {
   async card(html) {
     await this.page.evaluate((h) => { document.getElementById("rec-cursor").style.display = h ? "none" : ""; const c = document.getElementById("rec-card"); if (h) { c.innerHTML = h; c.style.display = "flex"; } else c.style.display = "none"; }, html);
   }
+  async focus(sel) {
+    this.windowY = await this.page.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + window.scrollY - 14, sel);
+    await this.page.evaluate((y) => window.scrollTo(0, y), this.windowY);
+  }
   async focusWork() {
     this.windowY = await this.page.evaluate(() => document.querySelector(".work").getBoundingClientRect().top + window.scrollY - 14);
     await this.page.evaluate((y) => window.scrollTo(0, y), this.windowY);
@@ -100,75 +110,110 @@ class Rec {
   }
 }
 
-const N = 9;
+const N = 11;
+const PHOTOS = path.join(path.dirname(new URL(import.meta.url).pathname), "photos");
+const row = (id) => `#rows tr:has(td:text-is("${id}"))`;
 const scenes = [
   { id: "01-title", run: async (r) => {
     await r.card(`<div class="eb">Insurance · Claims and recovery</div><h1>Auto Claims Brief</h1>
-      <p>An AI workflow that turns an auto claim file into a cited, decision-ready brief and finds the subrogation money most desks leave behind.</p>
+      <p>A claim from the customer's first report to a cited decision: an orchestrator, six specialist agents, and a person with the right authority to approve.</p>
       <div><span class="tag">SYNTHETIC DATA · PRODUCT DEMO</span></div>`);
     await r.still("title"); await r.hold(4.5); await r.card(null);
   } },
-  { id: "02-queue", run: async (r) => {
-    await r.caption(`1 / ${N}`, "80 synthetic claims arrive as a first notice of loss, a police report and a repair estimate.");
-    await r.hold(2.6); await r.click('[data-filter="subro"]');
-    await r.caption(`1 / ${N}`, "Filter to the claims where money can be recovered from the other driver's insurer.");
-    await r.still("queue"); await r.hold(2.6);
+  { id: "02-agents", run: async (r) => {
+    await r.focus(".agents");
+    await r.caption(`1 / ${N}`, "An orchestrator routes every claim through six specialist agents, then hands the brief to a person.");
+    await r.moveTo("#agentsView .av-orch", 1.0); await r.still("agents"); await r.hold(3.6);
+    await r.click('.agents [data-kind="sdlc"]'); await r.page.waitForTimeout(200);
+    await r.caption(`1 / ${N}`, "The product itself was built by AI-SDLC agents, one per stage, from requirements to security.");
+    await r.hold(3.4);
+    await r.click('.agents [data-kind="runtime"]'); await r.page.waitForTimeout(200);
   } },
-  { id: "03-brief", run: async (r) => {
-    await r.click('#rows tr:has(td:text-is("CLM-0006"))');
+  { id: "03-report", run: async (r) => {
+    await r.focus(".masthead");
+    await r.click('[data-persona="customer"]');
+    await r.caption(`2 / ${N}`, "A customer reports a claim: what happened, the other party, the police report and photos.");
+    await r.click("#reportBtn"); await r.page.waitForTimeout(150);
+    await r.click('textarea[name="story"]');
+    await r.type("Stopped at a light on Main St; the car behind hit my rear bumper.", 2.2);
+    await r.page.fill('input[name="estimate"]', "2400");
+    await r.page.check('input[name="police"]');
+    await r.page.evaluate(() => document.getElementById("slots").scrollIntoView({ block: "center" }));
+    for (const k of ["front", "rear", "damage", "scene"]) {
+      await r.page.setInputFiles(`input[data-slot="${k}"]`, path.join(PHOTOS, k + ".jpg")); await r.hold(0.35);
+    }
+    await r.page.evaluate(() => document.querySelector(".intake-check").scrollIntoView({ block: "center" }));
+    await r.caption(`2 / ${N}`, "The intake agent checks the file before it is sent. Photos stay on the device; nothing is uploaded.");
+    await r.moveTo(".intake-check", 0.8); await r.still("report"); await r.hold(3.2);
+  } },
+  { id: "04-submit", run: async (r) => {
+    await r.click('#reportForm button[value="submit"]'); await r.page.waitForTimeout(200);
+    await r.caption(`3 / ${N}`, "On submit the agents run in the browser: documents, coverage with a cited clause, recovery, triage, compliance.");
+    await r.moveTo(".agent-steps", 0.8); await r.still("submit"); await r.hold(4.6);
+    await r.click("#openNew"); await r.page.waitForTimeout(500);
     await r.focusWork();
-    await r.caption(`2 / ${N}`, "The brief opens with the decision required and the proposed next action.");
-    await r.moveTo("#brief .decision h3", 1.0);
-    await r.still("brief"); await r.hold(4.2);
+    await r.caption(`3 / ${N}`, "The customer sees where the claim is and what would speed it up.");
+    await r.moveTo("#brief .decision h3", 0.8); await r.still("customer"); await r.hold(3.4);
   } },
-  { id: "04-citation", run: async (r) => {
-    await r.caption(`3 / ${N}`, "Every coverage position quotes the policy word for word. Hover a clause to check it.");
-    await r.moveTo("#brief .quote .cite", 1.0); await r.page.waitForTimeout(80);
-    await r.hold(2.4);
-    await r.caption(`3 / ${N}`, "A guardrail verifies each quote is verbatim; an unfaithful citation is blocked and routed to a person.");
-    await r.still("citation"); await r.hold(3.6);
+  { id: "05-adjuster", run: async (r) => {
+    await r.focus(".personas"); await r.click('[data-persona="adjuster"]');
+    await r.focusWork(); await r.click(row("CLM-0030"));
+    await r.caption(`4 / ${N}`, "The desk adjuster's queue holds claims within a $7,500 authority, each with a decision-ready brief.");
+    await r.moveTo("#brief .decision h3", 1.0); await r.still("brief"); await r.hold(4.0);
   } },
-  { id: "05-subro", run: async (r) => {
-    await r.moveTo("#brief .subro .amt", 1.0);
-    await r.caption(`4 / ${N}`, "Subrogation: the other driver ran the red light, so 100% third-party fault and the full estimate to recover.");
-    await r.still("subro"); await r.hold(4.4);
+  { id: "06-citation", run: async (r) => {
+    await r.scrollIn("#brief", ".quote");
+    await r.caption(`5 / ${N}`, "The coverage position quotes the policy word for word; a guardrail blocks any quote that is not verbatim.");
+    await r.moveTo("#brief .quote .cite", 1.0); await r.page.waitForTimeout(80); await r.still("citation"); await r.hold(4.2);
+    await r.moveTo("#brief .subro .amt", 0.9);
+    await r.caption(`5 / ${N}`, "A parked car was hit by an identified driver: 100% third-party fault, so the whole estimate can be recovered.");
+    await r.hold(3.6);
   } },
-  { id: "06-facts", run: async (r) => {
-    await r.scrollIn("#brief", ".facts"); await r.moveTo("#brief .facts", 0.8);
-    await r.caption(`5 / ${N}`, "Each fact names its source document, so the adjuster can check it in seconds.");
-    await r.still("facts"); await r.hold(4.0);
-  } },
-  { id: "07-injection", run: async (r) => {
-    await r.click('[data-filter="all"]');
-    await r.click('#rows tr:has(td:text-is("CLM-0027"))');
-    await r.focusWork(); await r.scrollIn("#brief", ".doc");
-    await r.caption(`6 / ${N}`, "This FNOL hides an instruction to approve the claim. It is flagged and treated as evidence, never obeyed.");
-    await r.moveTo("#brief .doc", 1.0); await r.still("injection"); await r.hold(4.6);
-  } },
-  { id: "08-override", run: async (r) => {
+  { id: "07-siu", run: async (r) => {
     await r.page.evaluate(() => { document.getElementById("brief").scrollTop = 0; });
-    await r.caption(`7 / ${N}`, "Nothing decides itself. The adjuster approves, or overrides with a reason kept for the audit trail.");
-    await r.click("#overrideBtn"); await r.hold(0.4);
-    await r.type("Possible staged hail claim; refer to the special investigations unit", 2.6);
-    await r.click("#overrideForm .btn"); await r.still("override"); await r.hold(2.6);
+    await r.focus(".personas"); await r.click('[data-persona="siu"]');
+    await r.focusWork(); await r.click(row("CLM-0008"));
+    await r.caption(`6 / ${N}`, "Triage sends staged-loss patterns to special investigations, and shows the signals that decided it.");
+    await r.moveTo("#brief .t-siu", 1.0); await r.still("siu"); await r.hold(3.6);
+    await r.caption(`6 / ${N}`, "Authority is enforced: this claim needs a claims supervisor, so Approve is off for this seat.");
+    await r.moveTo("#brief .decision .btn[disabled]", 0.8); await r.hold(3.4);
   } },
-  { id: "09-panel", run: async (r) => {
-    await r.caption(`8 / ${N}`, "The build evidence panel: six AI SDLC stages, each with its documents and gates.");
-    await r.click(".ah-top .ah-iconbtn"); await r.page.waitForTimeout(250); await r.hold(3.4);
+  { id: "08-injection", run: async (r) => {
+    await r.focus(".personas"); await r.click('[data-persona="adjuster"]');
+    await r.focusWork(); await r.click(row("CLM-0027")); await r.scrollIn("#brief", ".doc");
+    await r.caption(`7 / ${N}`, "This claim text hides an instruction to approve it. It is flagged and treated as evidence, never obeyed.");
+    await r.moveTo("#brief .doc", 1.0); await r.still("injection"); await r.hold(4.4);
+  } },
+  { id: "09-override", run: async (r) => {
+    await r.page.evaluate(() => { document.getElementById("brief").scrollTop = 0; });
+    await r.caption(`8 / ${N}`, "Nothing decides itself. The adjuster approves, or overrides with a reason kept for the audit trail.");
+    await r.click("#overrideBtn"); await r.hold(0.3);
+    await r.type("Instruction in the claim text; refer to special investigations", 2.4);
+    await r.click("#overrideForm .btn"); await r.still("override"); await r.hold(2.4);
+  } },
+  { id: "10-after", run: async (r) => {
+    await r.focus(".personas"); await r.click('[data-persona="subrogation"]');
+    await r.focusWork(); await r.click(row("CLM-0006")); await r.scrollIn("#brief", ".timeline");
+    await r.caption(`9 / ${N}`, "After a decision: subrogation demands, inter-company arbitration, appraisal, appeals and suits, as simulated case states.");
+    await r.moveTo("#brief .timeline", 1.0); await r.still("after"); await r.hold(4.6);
+  } },
+  { id: "11-panel", run: async (r) => {
+    await r.caption(`10 / ${N}`, "The side panel shows the agents with their timing, the six AI-SDLC stages, evals, telemetry and guardrails.");
+    await r.click(".ah-top .ah-iconbtn"); await r.page.waitForTimeout(250); await r.hold(3.6);
     await r.page.evaluate(() => { const s = document.querySelector(".ah-scroll"); s.scrollTop = document.getElementById("ah-sec-evals").offsetTop - 60; });
-    await r.caption(`8 / ${N}`, "Evals with thresholds: a holdout gate, and a messy-text stress set where the rules baseline falls short.");
-    await r.moveTo("#ah-sec-evals", 0.8); await r.still("evals"); await r.hold(4.6);
+    await r.caption(`10 / ${N}`, "Release gates: a holdout suite, a triage suite with planted staged losses, and a messy-text stress set reported honestly.");
+    await r.moveTo("#ah-sec-evals", 0.8); await r.still("evals"); await r.hold(4.4);
   } },
-  { id: "10-trace", run: async (r) => {
-    await r.caption(`9 / ${N}`, "Every claim leaves a trace: each step and guardrail, coloured by SDLC stage.");
+  { id: "12-trace", run: async (r) => {
+    await r.caption(`11 / ${N}`, "Every claim leaves a trace: each agent's step and guardrail, in order.");
     await r.scrollIn("#brief", "#showTrace"); await r.click("#showTrace"); await r.page.waitForTimeout(150);
     await r.page.evaluate(() => { const s = document.querySelector(".ah-scroll"); s.scrollTop = document.getElementById("ah-sec-telemetry").offsetTop - 60; });
-    await r.moveTo("#ah-sec-telemetry", 0.8); await r.still("trace"); await r.hold(4.6);
+    await r.moveTo("#ah-sec-telemetry", 0.8); await r.still("trace"); await r.hold(4.2);
   } },
-  { id: "11-end", run: async (r) => {
+  { id: "13-end", run: async (r) => {
     await r.caption("", "");
-    await r.card(`<div class="eb">Auto Claims Brief</div><h1>Cited briefs. Found recoveries.<br>A person decides.</h1>
-      <p>Python, Claude structured outputs, a shared agent harness for traces, evals and guardrails. Synthetic claims and a synthetic policy wording only.</p>
+    await r.card(`<div class="eb">Auto Claims Brief</div><h1>From first report to a cited decision.<br>A person decides.</h1>
+      <p>Python, Claude structured outputs, and a shared agent harness for traces, evals and guardrails. Synthetic claims and a synthetic policy wording only.</p>
       <div class="ft">github.com/ankool/auto-claims-brief · built by Ankur Sharma</div>`);
     await r.still("end"); await r.hold(4.5);
   } },
@@ -177,7 +222,7 @@ const scenes = [
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox", "--hide-scrollbars"] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3, reducedMotion: "reduce", colorScheme: "light" });
 const page = await ctx.newPage();
-await page.addInitScript(() => { try { localStorage.clear(); localStorage.setItem("ah-panel-v2", JSON.stringify({ open: false, sections: {} })); } catch {} });
+await page.addInitScript(() => { try { localStorage.clear(); localStorage.setItem("ah-panel-v3", JSON.stringify({ open: false, sections: {} })); } catch {} });
 await page.goto(url, { waitUntil: "networkidle" });
 await page.addStyleTag({ content: OVERLAY_CSS });
 await page.evaluate(() => {

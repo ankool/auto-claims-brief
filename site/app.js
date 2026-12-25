@@ -47,7 +47,8 @@ function renderKpis() {
 const personaName = (id) => state.data.lifecycle.personas.find((p) => p.id === id)?.name
   || { triage: "Triage agent", agents: "Agents", compliance: "Compliance agent", umpire: "Umpire", arbitrator: "Arbitrator" }[id] || id;
 const hasState = (b, st) => b.lifecycle.events.some((e) => e.state === st);
-const pending = (b) => b.lifecycle.state === "pending_approval" && !state.decisions[b.claim_id];
+// A claim decided in this browser stays in its approver's queue, marked, so the row does not jump away.
+const pending = (b) => b.lifecycle.state === "pending_approval";
 
 // Each persona starts from the claims that reach their desk.
 const SCOPE = {
