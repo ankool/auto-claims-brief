@@ -11,6 +11,7 @@ from agent_harness import GuardrailBlocked, Trace
 from .guardrails import build_rails
 from .models import Brief, ClaimFile, CoverageFinding, Gap, SubrogationAssessment
 from .policy import PolicyWording
+from .lifecycle import approver_for, pay_amount, triage
 from .synth import decide_coverage, fault_share, find_gaps
 
 GAP_TEXT = {
@@ -31,7 +32,9 @@ AGENTS = [
      "role": "Scores third-party fault and expected subrogation recovery on covered claims"},
     {"id": "documents", "engine": "deterministic", "glyph": "DOC", "depends_on": ["intake"], "name": "Documents agent", "kind": "runtime",
      "role": "Finds missing police reports, photos and inspections before a decision"},
-    {"id": "compliance", "engine": "deterministic", "glyph": "✓", "depends_on": ["coverage", "recovery", "documents"], "name": "Compliance agent", "kind": "runtime",
+    {"id": "triage", "engine": "deterministic", "glyph": "TR", "depends_on": ["intake", "documents"], "name": "Triage agent", "kind": "runtime",
+     "role": "Scores severity and staged-loss signals; routes to fast track, standard or special investigations; sets the approver tier"},
+    {"id": "compliance", "engine": "deterministic", "glyph": "✓", "depends_on": ["coverage", "recovery", "triage"], "name": "Compliance agent", "kind": "runtime",
      "role": "Runs output guardrails: verbatim citations, human approval; blocks and reroutes on failure"},
     {"id": "adjuster", "engine": "human", "glyph": "AJ", "depends_on": ["compliance"], "name": "Human adjuster", "kind": "runtime",
      "role": "Approves or overrides every decision with a reason"},
@@ -107,8 +110,17 @@ class Orchestrator:
                 gaps = [Gap(code=g, detail=GAP_TEXT[g]) for g in find_gaps(claim, facts)]
                 sp.set(gaps=[g.code for g in gaps])
 
+            self._handoff(cid, "triage", "route the claim and set who may approve it")
+            with trace.span("build", "triage.route", claim_id=cid, agent="triage") as sp:
+                injected = any(e["rail"] == "prompt_injection" and e["verdict"] != "pass" for e in self.rails.log[start:])
+                tri = triage(claim, facts, [g.code for g in gaps], injected)
+                pay = pay_amount(claim, decision, part)
+                approver = approver_for(decision, pay, tri.track)
+                sp.set(track=tri.track, score=tri.score, approver=approver)
+
             brief = Brief(claim_id=cid, facts=facts, coverage=coverage, gaps=gaps,
-                          subrogation=subro, next_action=_next_action(claim, coverage, gaps, subro))
+                          subrogation=subro, next_action=_next_action(claim, coverage, gaps, subro),
+                          triage=tri, pay_amount=pay, approver=approver)
             self._handoff(cid, "compliance", "draft brief ready")
             try:
                 with trace.span("security", "compliance.check", claim_id=cid, agent="compliance"):
@@ -119,6 +131,7 @@ class Orchestrator:
                                                  reasons=[f"Guardrail {blocked.name} blocked: {blocked.reason} Routed to an adjuster."],
                                                  citations=[])
                 brief.next_action = "Hold decision; an adjuster must review this claim."
+                brief.pay_amount, brief.approver = 0, "supervisor"
                 self._handoff(cid, "adjuster", f"escalated: {blocked.name} blocked", frm="compliance")
             plan.set(route=[h["to"] for h in self.handoffs if h["claim_id"] == cid and not h["reason"].startswith("skipped")])
 

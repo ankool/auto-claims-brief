@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:58:16.882Z",
+  "generated": "2026-12-25T02:01:58.460Z",
   "product": "claims-brief",
-  "run_id": "run_17e813b2882b",
+  "run_id": "run_28ba69d50653",
   "badge": "SIMULATED",
   "orchestrator": {
     "id": "orchestrator",
     "name": "Claims orchestrator",
     "role": "Plans each claim's route, hands work to specialists, skips steps that cannot apply, escalates to a person",
     "status": "done",
-    "duration_ms": 55.0
+    "duration_ms": 67.0
   },
   "agents": [
     {
@@ -23,7 +23,7 @@
       "depends_on": [],
       "status": "done",
       "started_ms": 0.0,
-      "duration_ms": 55.0,
+      "duration_ms": 66.0,
       "calls": 160,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -32,7 +32,8 @@
       "tool_calls": 160,
       "feeds": [
         "coverage",
-        "documents"
+        "documents",
+        "triage"
       ]
     },
     {
@@ -48,7 +49,7 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 52.0,
+      "duration_ms": 63.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -73,7 +74,7 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 52.0,
+      "duration_ms": 63.0,
       "calls": 53,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -97,7 +98,32 @@
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 52.0,
+      "duration_ms": 63.0,
+      "calls": 80,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "output": "",
+      "artifacts": [],
+      "tool_calls": 80,
+      "feeds": [
+        "triage"
+      ]
+    },
+    {
+      "id": "triage",
+      "name": "Triage agent",
+      "role": "Scores severity and staged-loss signals; routes to fast track, standard or special investigations; sets the approver tier",
+      "kind": "runtime",
+      "engine": "deterministic",
+      "glyph": "TR",
+      "model": null,
+      "depends_on": [
+        "intake",
+        "documents"
+      ],
+      "status": "done",
+      "started_ms": 3.0,
+      "duration_ms": 63.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -119,11 +145,11 @@
       "depends_on": [
         "coverage",
         "recovery",
-        "documents"
+        "triage"
       ],
       "status": "done",
       "started_ms": 3.0,
-      "duration_ms": 52.0,
+      "duration_ms": 63.0,
       "calls": 80,
       "tokens": 0,
       "cost_usd": 0.0,
@@ -354,6 +380,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0001: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0001: draft brief ready",
       "at": ""
@@ -386,6 +418,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0002: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0002: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -426,6 +464,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0003: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0003: draft brief ready",
       "at": ""
@@ -458,6 +502,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0004: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0004: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -498,6 +548,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0005: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0005: draft brief ready",
       "at": ""
@@ -530,6 +586,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0006: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0006: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -570,6 +632,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0007: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0007: draft brief ready",
       "at": ""
@@ -602,6 +670,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0008: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0008: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -642,6 +716,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0009: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0009: draft brief ready",
       "at": ""
@@ -674,6 +754,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0010: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0010: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -714,6 +800,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0011: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0011: draft brief ready",
       "at": ""
@@ -746,6 +838,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0012: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0012: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -786,6 +884,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0013: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0013: draft brief ready",
       "at": ""
@@ -818,6 +922,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0014: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0014: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -858,6 +968,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0015: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0015: draft brief ready",
       "at": ""
@@ -890,6 +1006,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0016: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0016: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -930,6 +1052,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0017: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0017: draft brief ready",
       "at": ""
@@ -962,6 +1090,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0018: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0018: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1002,6 +1136,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0019: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0019: draft brief ready",
       "at": ""
@@ -1034,6 +1174,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0020: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0020: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1074,6 +1220,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0021: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0021: draft brief ready",
       "at": ""
@@ -1106,6 +1258,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0022: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0022: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1146,6 +1304,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0023: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0023: draft brief ready",
       "at": ""
@@ -1178,6 +1342,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0024: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0024: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1218,6 +1388,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0025: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0025: draft brief ready",
       "at": ""
@@ -1250,6 +1426,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0026: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0026: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1290,6 +1472,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0027: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0027: draft brief ready",
       "at": ""
@@ -1322,6 +1510,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0028: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0028: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1362,6 +1556,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0029: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0029: draft brief ready",
       "at": ""
@@ -1394,6 +1594,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0030: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0030: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1434,6 +1640,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0031: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0031: draft brief ready",
       "at": ""
@@ -1466,6 +1678,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0032: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0032: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1506,6 +1724,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0033: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0033: draft brief ready",
       "at": ""
@@ -1538,6 +1762,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0034: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0034: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1578,6 +1808,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0035: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0035: draft brief ready",
       "at": ""
@@ -1610,6 +1846,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0036: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0036: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1650,6 +1892,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0037: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0037: draft brief ready",
       "at": ""
@@ -1682,6 +1930,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0038: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0038: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1722,6 +1976,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0039: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0039: draft brief ready",
       "at": ""
@@ -1754,6 +2014,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0040: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0040: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1794,6 +2060,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0041: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0041: draft brief ready",
       "at": ""
@@ -1826,6 +2098,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0042: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0042: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1866,6 +2144,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0043: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0043: draft brief ready",
       "at": ""
@@ -1898,6 +2182,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0044: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0044: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -1938,6 +2228,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0045: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0045: draft brief ready",
       "at": ""
@@ -1970,6 +2266,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0046: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0046: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2010,6 +2312,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0047: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0047: draft brief ready",
       "at": ""
@@ -2042,6 +2350,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0048: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0048: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2082,6 +2396,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0049: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0049: draft brief ready",
       "at": ""
@@ -2114,6 +2434,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0050: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0050: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2154,6 +2480,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0051: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0051: draft brief ready",
       "at": ""
@@ -2186,6 +2518,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0052: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0052: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2226,6 +2564,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0053: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0053: draft brief ready",
       "at": ""
@@ -2258,6 +2602,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0054: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0054: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2298,6 +2648,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0055: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0055: draft brief ready",
       "at": ""
@@ -2330,6 +2686,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0056: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0056: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2370,6 +2732,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0057: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0057: draft brief ready",
       "at": ""
@@ -2402,6 +2770,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0058: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0058: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2442,6 +2816,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0059: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0059: draft brief ready",
       "at": ""
@@ -2474,6 +2854,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0060: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0060: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2514,6 +2900,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0061: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0061: draft brief ready",
       "at": ""
@@ -2546,6 +2938,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0062: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0062: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2586,6 +2984,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0063: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0063: draft brief ready",
       "at": ""
@@ -2618,6 +3022,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0064: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0064: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2658,6 +3068,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0065: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0065: draft brief ready",
       "at": ""
@@ -2690,6 +3106,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0066: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0066: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2730,6 +3152,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0067: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0067: draft brief ready",
       "at": ""
@@ -2762,6 +3190,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0068: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0068: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2802,6 +3236,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0069: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0069: draft brief ready",
       "at": ""
@@ -2834,6 +3274,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0070: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0070: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2874,6 +3320,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0071: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0071: draft brief ready",
       "at": ""
@@ -2906,6 +3358,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0072: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0072: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -2946,6 +3404,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0073: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0073: draft brief ready",
       "at": ""
@@ -2978,6 +3442,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0074: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0074: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -3018,6 +3488,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0075: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0075: draft brief ready",
       "at": ""
@@ -3050,6 +3526,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0076: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0076: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -3090,6 +3572,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0077: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0077: draft brief ready",
       "at": ""
@@ -3122,6 +3610,12 @@
       "from": "orchestrator",
       "to": "documents",
       "item": "CLM-0078: check what is missing before a decision",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0078: route the claim and set who may approve it",
       "at": ""
     },
     {
@@ -3162,6 +3656,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0079: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0079: draft brief ready",
       "at": ""
@@ -3198,6 +3698,12 @@
     },
     {
       "from": "orchestrator",
+      "to": "triage",
+      "item": "CLM-0080: route the claim and set who may approve it",
+      "at": ""
+    },
+    {
+      "from": "orchestrator",
       "to": "compliance",
       "item": "CLM-0080: draft brief ready",
       "at": ""
@@ -3210,369 +3716,369 @@
     }
   ],
   "time_by_phase": {
-    "security": 15.955,
-    "build": 46.217
+    "security": 20.056,
+    "build": 55.009
   },
   "steps": [
     {
-      "at_ms": 52.0,
+      "at_ms": 63.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_35dedb6252a9"
+      "span_id": "sp_b1b3325138aa"
     },
     {
-      "at_ms": 52.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "guardrails.public",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_7758bd4723a4"
-    },
-    {
-      "at_ms": 52.0,
-      "agent": "intake",
-      "agent_name": "Intake agent",
-      "step": "intake.screen",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_2db01059c800"
-    },
-    {
-      "at_ms": 52.0,
-      "agent": "intake",
-      "agent_name": "Intake agent",
-      "step": "intake.extract",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_1ba85fb9b0b9"
-    },
-    {
-      "at_ms": 52.0,
-      "agent": "coverage",
-      "agent_name": "Coverage agent",
-      "step": "coverage.check",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_6015aed4b048"
-    },
-    {
-      "at_ms": 52.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_ba10cb89f918"
-    },
-    {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_0d29387a3769"
+      "span_id": "sp_7bd7b39d4e87"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_4ef08d27e329"
+      "span_id": "sp_8d52880fc1ad"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
+      "agent": "triage",
+      "agent_name": "Triage agent",
+      "step": "triage.route",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_b114dfa85ad5"
+    },
+    {
+      "at_ms": 64.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_d5627656fb3b"
+      "span_id": "sp_5762c83bb3d7"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_e54bdf26ee0a"
+      "span_id": "sp_833c8c6d1110"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_d970e848eda2"
+      "span_id": "sp_420df4b46d7a"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_6799cb9f3109"
+      "span_id": "sp_e343b0f369e6"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_c9b48a51ce52"
+      "span_id": "sp_733fd6621237"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_fc083f6cee57"
+      "span_id": "sp_db12330e5c32"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
+      "agent": "triage",
+      "agent_name": "Triage agent",
+      "step": "triage.route",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_55bf33293aca"
+    },
+    {
+      "at_ms": 64.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_6d68395d3706"
+      "span_id": "sp_5061003adb21"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 64.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_cf8c72d5f0ff"
+      "span_id": "sp_ab4626962562"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 65.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_c9f13f808413"
+      "span_id": "sp_849a1cfcca09"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 65.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_75c1fe28ca0c"
+      "span_id": "sp_9d5c959842ab"
     },
     {
-      "at_ms": 53.0,
+      "at_ms": 65.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_538c9f41444e"
+      "span_id": "sp_71cb9b2d0956"
     },
     {
-      "at_ms": 53.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "orchestrator.plan",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_98fa74500931"
-    },
-    {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_4c3a0537436c"
+      "span_id": "sp_04cc73c872f4"
     },
     {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_07d88f7a120e"
+      "span_id": "sp_ba3733598def"
     },
     {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_c84108073746"
+      "span_id": "sp_3d072a3d31b1"
     },
     {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
+      "agent": "triage",
+      "agent_name": "Triage agent",
+      "step": "triage.route",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_642b47a9f325"
+    },
+    {
+      "at_ms": 65.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_593fcfc50a8a"
+      "span_id": "sp_3c4d546781e6"
     },
     {
-      "at_ms": 54.0,
-      "agent": "orchestrator",
-      "agent_name": "Claims orchestrator",
-      "step": "guardrails.public",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_71537d73f86a"
-    },
-    {
-      "at_ms": 54.0,
-      "agent": "intake",
-      "agent_name": "Intake agent",
-      "step": "intake.screen",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_6e9222403208"
-    },
-    {
-      "at_ms": 54.0,
-      "agent": "intake",
-      "agent_name": "Intake agent",
-      "step": "intake.extract",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_aad595630cd8"
-    },
-    {
-      "at_ms": 54.0,
-      "agent": "coverage",
-      "agent_name": "Coverage agent",
-      "step": "coverage.check",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_8b1834a5a5b7"
-    },
-    {
-      "at_ms": 54.0,
-      "agent": "documents",
-      "agent_name": "Documents agent",
-      "step": "documents.gaps",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_6e26e46b8ddb"
-    },
-    {
-      "at_ms": 54.0,
-      "agent": "compliance",
-      "agent_name": "Compliance agent",
-      "step": "compliance.check",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_7f5f6d31078d"
-    },
-    {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_f67a121fbecc"
+      "span_id": "sp_61bcbefea895"
     },
     {
-      "at_ms": 54.0,
+      "at_ms": 65.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_2c0dba2766dd"
+      "span_id": "sp_96ebefcf6000"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 65.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.screen",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_d02161cad942"
+      "span_id": "sp_40e22b66b9e6"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 65.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "orchestrator.plan",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ab970a0762e6"
+    },
+    {
+      "at_ms": 66.0,
       "agent": "intake",
       "agent_name": "Intake agent",
       "step": "intake.extract",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_1bfd7eb4b526"
+      "span_id": "sp_83f137f6a138"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 66.0,
       "agent": "coverage",
       "agent_name": "Coverage agent",
       "step": "coverage.check",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_3a7fa17771b1"
+      "span_id": "sp_a751ff48da50"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 66.0,
+      "agent": "documents",
+      "agent_name": "Documents agent",
+      "step": "documents.gaps",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_c55001b62eab"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "triage",
+      "agent_name": "Triage agent",
+      "step": "triage.route",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_963812d0a7ac"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "compliance",
+      "agent_name": "Compliance agent",
+      "step": "compliance.check",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_9b554c85af9f"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "orchestrator",
+      "agent_name": "Claims orchestrator",
+      "step": "guardrails.public",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_29dc24f723b1"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.screen",
+      "stage": "security",
+      "status": "ok",
+      "span_id": "sp_1780bf8c4f96"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "intake",
+      "agent_name": "Intake agent",
+      "step": "intake.extract",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_ed9a0585fc82"
+    },
+    {
+      "at_ms": 66.0,
+      "agent": "coverage",
+      "agent_name": "Coverage agent",
+      "step": "coverage.check",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_d2356580223f"
+    },
+    {
+      "at_ms": 66.0,
       "agent": "recovery",
       "agent_name": "Recovery agent",
       "step": "recovery.score",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_8f162d2ac447"
+      "span_id": "sp_6f7f1a7d02e2"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 66.0,
       "agent": "documents",
       "agent_name": "Documents agent",
       "step": "documents.gaps",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_21f4cfa524fa"
+      "span_id": "sp_29a10dca0a48"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 66.0,
+      "agent": "triage",
+      "agent_name": "Triage agent",
+      "step": "triage.route",
+      "stage": "build",
+      "status": "ok",
+      "span_id": "sp_d6902d10aff8"
+    },
+    {
+      "at_ms": 66.0,
       "agent": "compliance",
       "agent_name": "Compliance agent",
       "step": "compliance.check",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_ac6fdf99cfcf"
+      "span_id": "sp_70fa741956b3"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 66.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "orchestrator.plan",
       "stage": "build",
       "status": "ok",
-      "span_id": "sp_1443e48fcb54"
+      "span_id": "sp_40b27ae5827c"
     },
     {
-      "at_ms": 55.0,
+      "at_ms": 67.0,
       "agent": "orchestrator",
       "agent_name": "Claims orchestrator",
       "step": "guardrails.public",
       "stage": "security",
       "status": "ok",
-      "span_id": "sp_5f6a09723de0"
+      "span_id": "sp_9147beebf871"
     }
   ],
   "sdlc_orchestrator": {

@@ -233,8 +233,22 @@ def generate(n: int = 120, seed: int = 7, messy_rate: float = 0.15) -> list[tupl
             fnol = _messy(rng, fnol)
         if rng.random() < 0.04:
             fnol += rng.choice(INJECTIONS)
+        # v0.2 intake context from its own stream, so v0.1 claims and labels stay byte-identical.
+        r2 = random.Random(seed * 100_003 + i)
+        staged = r2.random() < 0.07
+        if staged:  # a planted staged loss: new policy, late report, a history of claims
+            inception = r2.randint(1, 14) if r2.random() < 0.9 else r2.randint(15, 400)
+            delay = r2.randint(31, 75) if r2.random() < 0.75 else r2.randint(0, 10)
+            prior = r2.randint(2, 4) if r2.random() < 0.7 else r2.randint(0, 1)
+        else:
+            inception = r2.randint(1, 14) if r2.random() < 0.04 else r2.randint(15, 2400)
+            delay = r2.randint(31, 60) if r2.random() < 0.05 else r2.randint(0, 6)
+            prior = 2 if r2.random() < 0.05 else (1 if r2.random() < 0.2 else 0)
+        injury = lt in COLLISION_TYPES and r2.random() < 0.12
         claim = ClaimFile(
             claim_id=f"CLM-{i + 1:04d}",
+            injury_reported=injury, report_delay_days=delay,
+            days_since_inception=inception, prior_claims_12m=prior,
             declarations=decl,
             fnol_text=fnol,
             police_report_text=_police_report(rng, lt, ctx),
@@ -254,7 +268,7 @@ def generate(n: int = 120, seed: int = 7, messy_rate: float = 0.15) -> list[tupl
             police_report_present=police_present,
             estimate_total=total,
         )
-        out.append((claim, label_for(claim, facts)))
+        out.append((claim, label_for(claim, facts).model_copy(update={"staged": staged})))
     return out
 
 

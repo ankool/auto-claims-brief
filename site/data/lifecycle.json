@@ -1,0 +1,73 @@
+{
+ "badge": "SIMULATED",
+ "personas": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "desc": "Reports the claim, follows its status, can appeal"
+  },
+  {
+   "id": "agent",
+   "name": "Agent or broker",
+   "desc": "Reports on the customer's behalf"
+  },
+  {
+   "id": "adjuster",
+   "name": "Desk adjuster",
+   "desc": "Reads briefs; approves up to $7,500"
+  },
+  {
+   "id": "siu",
+   "name": "SIU analyst",
+   "desc": "Reviews claims triage sent to special investigations"
+  },
+  {
+   "id": "supervisor",
+   "name": "Claims supervisor",
+   "desc": "Approves up to $15,000 and every denial"
+  },
+  {
+   "id": "manager",
+   "name": "Claims manager",
+   "desc": "Approves above $15,000"
+  },
+  {
+   "id": "subrogation",
+   "name": "Subrogation specialist",
+   "desc": "Recovers payouts from at-fault insurers"
+  },
+  {
+   "id": "counsel",
+   "name": "Defense counsel",
+   "desc": "Handles claims that go to suit"
+  },
+  {
+   "id": "auditor",
+   "name": "Auditor",
+   "desc": "Read-only: every state change and who made it"
+  }
+ ],
+ "states": [
+  "reported",
+  "triaged",
+  "investigating",
+  "pending_approval",
+  "approved",
+  "denied",
+  "paid",
+  "closed",
+  "appeal",
+  "appraisal",
+  "subrogation_demand",
+  "arbitration",
+  "litigation"
+ ],
+ "limits": {
+  "fast_track": 3000,
+  "adjuster": 7500,
+  "supervisor": 15000,
+  "siu_threshold": 3,
+  "high_estimate": 8000
+ },
+ "note": "Events marked simulated after a decision are seeded scenarios, not outcomes."
+}

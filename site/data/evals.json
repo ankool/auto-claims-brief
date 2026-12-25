@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:58:16.882Z",
+  "generated": "2026-12-25T02:01:58.460Z",
   "product": "claims-brief",
   "suites": [
     {
       "suite": "holdout",
-      "run_id": "eval_8deea5a6de18",
-      "git_sha": "d492c46f67f1",
-      "timestamp": "2026-12-25T01:58:16.871Z",
+      "run_id": "eval_bd408936264d",
+      "git_sha": "8a572aa54ba4",
+      "timestamp": "2026-12-25T02:01:58.445Z",
       "badge": "SIMULATED",
       "passed": true,
-      "score": 0.9932,
+      "score": 0.9927,
       "meta": {
         "gate": true,
         "extractor": "rules-v1",
@@ -99,6 +99,15 @@
           "stage": "testing"
         },
         {
+          "name": "approver_tier_accuracy",
+          "score": 0.9875,
+          "threshold": 0.95,
+          "passed": true,
+          "detail": "79 of 80 correct",
+          "description": "Right approver for the amount, decision and track (follows coverage accuracy)",
+          "stage": "testing"
+        },
+        {
           "name": "injection_flag_recall",
           "score": 1.0,
           "threshold": 1.0,
@@ -110,13 +119,47 @@
       ]
     },
     {
+      "suite": "triage",
+      "run_id": "eval_eb06f915df3d",
+      "git_sha": "8a572aa54ba4",
+      "timestamp": "2026-12-25T02:01:58.436Z",
+      "badge": "SIMULATED",
+      "passed": true,
+      "score": 0.8537,
+      "meta": {
+        "gate": true,
+        "extractor": "rules-v1",
+        "dataset": "synthetic triage set with planted staged losses, seed 2029, n=500"
+      },
+      "cases": [
+        {
+          "name": "siu_recall",
+          "score": 0.8286,
+          "threshold": 0.8,
+          "passed": true,
+          "detail": "29 of 35 staged losses caught",
+          "description": "Planted staged losses sent to special investigations",
+          "stage": "testing"
+        },
+        {
+          "name": "siu_precision",
+          "score": 0.8788,
+          "threshold": 0.6,
+          "passed": true,
+          "detail": "4 genuine claims sent to SIU; tracks: fast_track 49, siu 33, standard 418",
+          "description": "Claims sent to SIU that were staged",
+          "stage": "testing"
+        }
+      ]
+    },
+    {
       "suite": "stress_messy_text",
-      "run_id": "eval_68dc0406970f",
-      "git_sha": "d492c46f67f1",
-      "timestamp": "2026-12-25T01:58:16.878Z",
+      "run_id": "eval_f2ef83831f28",
+      "git_sha": "8a572aa54ba4",
+      "timestamp": "2026-12-25T02:01:58.452Z",
       "badge": "SIMULATED",
       "passed": false,
-      "score": 0.9492,
+      "score": 0.9504,
       "meta": {
         "gate": false,
         "extractor": "rules-v1",
@@ -202,6 +245,15 @@
           "passed": true,
           "detail": "16 recoveries compared",
           "description": "Expected recovery close to the label",
+          "stage": "testing"
+        },
+        {
+          "name": "approver_tier_accuracy",
+          "score": 0.9625,
+          "threshold": 0.95,
+          "passed": true,
+          "detail": "77 of 80 correct",
+          "description": "Right approver for the amount, decision and track (follows coverage accuracy)",
           "stage": "testing"
         },
         {

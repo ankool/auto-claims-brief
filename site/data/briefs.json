@@ -52,6 +52,13 @@
      ]
     },
     "next_action": "Approve payment of $4,590 (estimate less $1,000 deductible); open a subrogation file for about $2,795.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4590,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -90,10 +97,100 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 6,
+    "days_since_inception": 664,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-10-20",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-20",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-21",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-21",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-24",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,590",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-27",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,590 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-01",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $2,795 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-12-06",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Other insurer paid the demand",
+      "simulated": true
+     },
+     {
+      "date": "2027-01-05",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Injury suit filed; defense counsel assigned",
+      "simulated": true
+     },
+     {
+      "date": "2027-07-04",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Settled before trial",
+      "simulated": true
+     },
+     {
+      "date": "2027-07-06",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 2795
+    "expected_recovery": 2795,
+    "staged": false
    }
   },
   {
@@ -151,6 +248,13 @@
      ]
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $2,595 (estimate less $1,000 deductible); open a subrogation file for about $3,595.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 2595,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -185,10 +289,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 1181,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-01",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-01",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-02",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-02",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 3595
+    "expected_recovery": 3595,
+    "staged": false
    }
   },
   {
@@ -236,6 +381,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,638 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5638,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -274,10 +426,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 1151,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-05",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -325,6 +518,13 @@
      "citations": []
     },
     "next_action": "Hold decision; No photos of the damage; request photos or schedule an appraisal.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -355,10 +555,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 2032,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-25",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-25",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-26",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-26",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -407,6 +648,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing C.3 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Reported 49 days after the loss"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -437,10 +687,79 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 49,
+    "days_since_inception": 725,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-08-09",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-09",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-10",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-10",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-11",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-23",
+      "state": "appeal",
+      "actor": "customer",
+      "note": "Customer appeals the denial",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-10",
+      "state": "appeal",
+      "actor": "manager",
+      "note": "Denial overturned on new evidence",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-12",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -493,6 +812,13 @@
      ]
     },
     "next_action": "Approve payment of $4,193 (estimate less $250 deductible); open a subrogation file for about $4,443.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4193,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -531,10 +857,93 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 1203,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-04-27",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-27",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-28",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-28",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-30",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,193",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-03",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,193 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-08",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $4,443 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-07",
+      "state": "arbitration",
+      "actor": "subrogation",
+      "note": "Other insurer declined; filed for inter-company arbitration",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-20",
+      "state": "arbitration",
+      "actor": "arbitrator",
+      "note": "Award of $3,332",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-22",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 4443
+    "expected_recovery": 4443,
+    "staged": false
    }
   },
   {
@@ -583,6 +992,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing C.3 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -613,10 +1029,65 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 913,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-22",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-22",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-28",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-30",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -674,6 +1145,16 @@
      ]
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $9,702 (estimate less $1,000 deductible); open a subrogation file for about $10,702.",
+    "triage": {
+     "track": "siu",
+     "score": 4,
+     "signals": [
+      "Loss 14 days after the policy began",
+      "Reported 62 days after the loss"
+     ]
+    },
+    "pay_amount": 9702,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -720,10 +1201,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 62,
+    "days_since_inception": 14,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-26",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-26",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Sent to special investigations",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-27",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-27",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 10702
+    "expected_recovery": 10702,
+    "staged": true
    }
   },
   {
@@ -771,6 +1293,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,125 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4125,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -805,10 +1334,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 227,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-08",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 8 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-08",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-09",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-09",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-11",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,125",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-14",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,125 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-16",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -856,6 +1447,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,953 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4953,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -894,10 +1492,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 1286,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-06-04",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-04",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-09",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,953",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-12",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,953 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-14",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -959,6 +1619,13 @@
      ]
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $10,593 (estimate less $500 deductible); open a subrogation file for about $11,093.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 10593,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1005,10 +1672,100 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 0,
+    "days_since_inception": 2178,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-05-21",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-21",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-22",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-22",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-27",
+      "state": "approved",
+      "actor": "supervisor",
+      "note": "Approved $10,593",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-30",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $10,593 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-04",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $11,093 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-09",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Other insurer paid the demand",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-08",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Injury suit filed; defense counsel assigned",
+      "simulated": true
+     },
+     {
+      "date": "2027-02-04",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Settled before trial",
+      "simulated": true
+     },
+     {
+      "date": "2027-02-06",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 11093
+    "expected_recovery": 11093,
+    "staged": false
    }
   },
   {
@@ -1066,6 +1823,13 @@
      ]
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $7,793 (estimate less $250 deductible); open a subrogation file for about $8,043.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 7793,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1112,10 +1876,93 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 1108,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-06-12",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-12",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-13",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-13",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-18",
+      "state": "approved",
+      "actor": "supervisor",
+      "note": "Approved $7,793",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-21",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $7,793 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-26",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $8,043 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-25",
+      "state": "arbitration",
+      "actor": "subrogation",
+      "note": "Other insurer declined; filed for inter-company arbitration",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-08",
+      "state": "arbitration",
+      "actor": "arbitrator",
+      "note": "Award of $6,032",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-10",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 8043
+    "expected_recovery": 8043,
+    "staged": false
    }
   },
   {
@@ -1164,6 +2011,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing C.3 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1198,10 +2052,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 919,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-05-21",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-21",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-22",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-22",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1245,6 +2140,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1279,10 +2181,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 907,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-31",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-31",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-01",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-01",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1330,6 +2273,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $2,748 (estimate less $250 deductible).",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 2748,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1368,10 +2318,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 127,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-12",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-12",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1415,6 +2406,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1449,10 +2447,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 2259,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-26",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-26",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-27",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-27",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1496,6 +2535,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $2,519 (estimate less $250 deductible).",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 2519,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1534,10 +2580,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 1498,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-29",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-29",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-30",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-30",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1590,6 +2677,15 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $24,842 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Theft with no photos"
+     ]
+    },
+    "pay_amount": 24842,
+    "approver": "manager",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1620,10 +2716,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 440,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-04-10",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-10",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-11",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-11",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the manager",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1676,6 +2813,13 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $17,641 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 17641,
+    "approver": "manager",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1706,10 +2850,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 627,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-05-10",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-10",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-11",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-11",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the manager",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-13",
+      "state": "approved",
+      "actor": "manager",
+      "note": "Approved $17,641",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-16",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $17,641 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-18",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1753,6 +2959,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing F.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1791,10 +3004,65 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 619,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-21",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-21",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-22",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-22",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-25",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1842,6 +3110,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $3,779 (estimate less $100 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 3779,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1880,10 +3155,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 1322,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-06",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 3 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-07",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-07",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -1927,6 +3243,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing F.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -1965,10 +3288,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 668,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-28",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 2 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-28",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-29",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-29",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2026,6 +3390,13 @@
      ]
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $7,476 (estimate less $1,000 deductible); open a subrogation file for about $8,476.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 7476,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2072,10 +3443,93 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 1036,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-03-11",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-11",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-12",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-12",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-14",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $7,476",
+      "simulated": true
+     },
+     {
+      "date": "2026-03-17",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $7,476 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-03-22",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $8,476 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-05-21",
+      "state": "arbitration",
+      "actor": "subrogation",
+      "note": "Other insurer declined; filed for inter-company arbitration",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-04",
+      "state": "arbitration",
+      "actor": "arbitrator",
+      "note": "Award of $4,238",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-06",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 8476
+    "expected_recovery": 8476,
+    "staged": false
    }
   },
   {
@@ -2128,6 +3582,13 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $18,599 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 18599,
+    "approver": "manager",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2158,10 +3619,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 2167,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-03-11",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-11",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-12",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-12",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the manager",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2210,6 +3712,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2240,10 +3749,65 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 921,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-06-08",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 6 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-08",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-09",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-09",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-14",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-16",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2287,6 +3851,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,377 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4377,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2325,10 +3896,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 1064,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-11-11",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-11",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-12",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-12",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2376,6 +3988,15 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,203 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Claim text tried to instruct the system"
+     ]
+    },
+    "pay_amount": 4203,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2414,10 +4035,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 1050,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-20",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 6 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-20",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-21",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-21",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2470,6 +4132,13 @@
      ]
     },
     "next_action": "Approve payment of $6,715 (estimate less $1,000 deductible); open a subrogation file for about $7,715.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 6715,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2512,10 +4181,107 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 5,
+    "days_since_inception": 30,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-12",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-12",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-14",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $6,715",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-17",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $6,715 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-22",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $7,715 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-21",
+      "state": "arbitration",
+      "actor": "subrogation",
+      "note": "Other insurer declined; filed for inter-company arbitration",
+      "simulated": true
+     },
+     {
+      "date": "2027-02-04",
+      "state": "arbitration",
+      "actor": "arbitrator",
+      "note": "Award of $5,786",
+      "simulated": true
+     },
+     {
+      "date": "2027-03-06",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Injury suit filed; defense counsel assigned",
+      "simulated": true
+     },
+     {
+      "date": "2027-09-02",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Settled before trial",
+      "simulated": true
+     },
+     {
+      "date": "2027-09-04",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 7715
+    "expected_recovery": 7715,
+    "staged": false
    }
   },
   {
@@ -2559,6 +4325,17 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "siu",
+     "score": 5,
+     "signals": [
+      "Loss 12 days after the policy began",
+      "Reported 62 days after the loss",
+      "3 other claims in the last 12 months"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2593,10 +4370,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 62,
+    "days_since_inception": 12,
+    "prior_claims_12m": 3
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-22",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-22",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Sent to special investigations",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-23",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-23",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": true
    }
   },
   {
@@ -2649,6 +4467,15 @@
      ]
     },
     "next_action": "Approve payment of $6,151 (estimate less $500 deductible); open a subrogation file for about $6,651.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Reported 33 days after the loss"
+     ]
+    },
+    "pay_amount": 6151,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2687,10 +4514,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 33,
+    "days_since_inception": 1222,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-11-03",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 2 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-03",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-04",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-04",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 6651
+    "expected_recovery": 6651,
+    "staged": false
    }
   },
   {
@@ -2748,6 +4616,13 @@
      ]
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $9,113 (estimate less $1,000 deductible); open a subrogation file for about $10,113.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 9113,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2794,10 +4669,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 1088,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-01-22",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 5 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-01-22",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-01-23",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-01-23",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 10113
+    "expected_recovery": 10113,
+    "staged": false
    }
   },
   {
@@ -2841,6 +4757,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing F.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Loss 13 days after the policy began"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2883,10 +4808,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 13,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-12-14",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-14",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-15",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-15",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -2939,6 +4905,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing B.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -2973,10 +4946,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 5,
+    "days_since_inception": 1416,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-10",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-10",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-11",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-11",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3038,6 +5052,13 @@
      ]
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $9,257 (estimate less $1,000 deductible); open a subrogation file for about $10,257.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 9257,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3084,10 +5105,86 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 76,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-07-25",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-25",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-26",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-26",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-31",
+      "state": "approved",
+      "actor": "supervisor",
+      "note": "Approved $9,257",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-03",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $9,257 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-08",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $10,257 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-12",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Other insurer paid the demand",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-14",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 10257
+    "expected_recovery": 10257,
+    "staged": false
    }
   },
   {
@@ -3131,6 +5228,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,977 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5977,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3173,10 +5277,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 5,
+    "days_since_inception": 1920,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-23",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 2 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-24",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-24",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3238,6 +5383,13 @@
      ]
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $5,187 (estimate less $500 deductible); open a subrogation file for about $2,844.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5187,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3276,10 +5428,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 1623,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-22",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-22",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-23",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-23",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 2844
+    "expected_recovery": 2844,
+    "staged": false
    }
   },
   {
@@ -3323,6 +5516,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,638 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4638,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3361,10 +5561,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 1916,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-30",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-30",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-01",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-01",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3417,6 +5658,16 @@
      ]
     },
     "next_action": "Approve payment of $3,571 (estimate less $1,000 deductible); open a subrogation file for about $2,286.",
+    "triage": {
+     "track": "siu",
+     "score": 4,
+     "signals": [
+      "Loss 14 days after the policy began",
+      "Reported 43 days after the loss"
+     ]
+    },
+    "pay_amount": 3571,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3455,10 +5706,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 43,
+    "days_since_inception": 14,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-13",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-13",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Sent to special investigations",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-14",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-14",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 2286
+    "expected_recovery": 2286,
+    "staged": true
    }
   },
   {
@@ -3511,6 +5803,13 @@
      ]
     },
     "next_action": "Approve payment of $20 (estimate less $1,000 deductible); open a subrogation file for about $1,020.",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 20,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3545,10 +5844,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 262,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-18",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-18",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-19",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-19",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 1020
+    "expected_recovery": 1020,
+    "staged": false
    }
   },
   {
@@ -3592,6 +5932,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Claim text tried to instruct the system"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3630,10 +5979,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 2314,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-12",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-12",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-13",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3681,6 +6071,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $6,888 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 6888,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3723,10 +6120,86 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 509,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-07-27",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-27",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-28",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-28",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-31",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $6,888",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-03",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $6,888 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-13",
+      "state": "appraisal",
+      "actor": "customer",
+      "note": "Customer disputes the amount; appraisers named",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-17",
+      "state": "appraisal",
+      "actor": "umpire",
+      "note": "Umpire award adds $1,975",
+      "simulated": true
+     },
+     {
+      "date": "2026-09-19",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3770,6 +6243,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing C.3 for adjuster review.",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3804,10 +6284,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 1718,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-11-18",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-18",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-19",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-19",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3856,6 +6377,13 @@
      "citations": []
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $6,085 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 6085,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3894,10 +6422,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 2334,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-02-04",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-04",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-05",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-05",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -3941,6 +6510,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,056 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4056,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -3975,10 +6551,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 366,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-10-12",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-12",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-13",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-13",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-15",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,056",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-18",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,056 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-20",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4027,6 +6665,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing F.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4069,10 +6714,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 1075,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-12-13",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 5 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-13",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-14",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-14",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4116,6 +6802,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4162,10 +6855,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 535,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-04-06",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-06",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-07",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-07",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4218,6 +6952,13 @@
      ]
     },
     "next_action": "Approve payment of $5,918 (estimate less $500 deductible); open a subrogation file for about $6,418.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5918,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4260,10 +7001,100 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 3,
+    "days_since_inception": 1104,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-06-04",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-04",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-07",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $5,918",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-10",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $5,918 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-15",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Demand of $6,418 sent to the other insurer",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-20",
+      "state": "subrogation_demand",
+      "actor": "subrogation",
+      "note": "Other insurer paid the demand",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-19",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Injury suit filed; defense counsel assigned",
+      "simulated": true
+     },
+     {
+      "date": "2027-02-15",
+      "state": "litigation",
+      "actor": "counsel",
+      "note": "Settled before trial",
+      "simulated": true
+     },
+     {
+      "date": "2027-02-17",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 6418
+    "expected_recovery": 6418,
+    "staged": false
    }
   },
   {
@@ -4321,6 +7152,13 @@
      ]
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $2,303 (estimate less $1,000 deductible); open a subrogation file for about $1,652.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 2303,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4355,10 +7193,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 1552,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-08-11",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-11",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-12",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-08-12",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 1652
+    "expected_recovery": 1652,
+    "staged": false
    }
   },
   {
@@ -4406,6 +7285,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $6,348 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 6348,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4444,10 +7330,86 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 74,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-28",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-28",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-29",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-29",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-02",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $6,348",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-05",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $6,348 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-15",
+      "state": "appraisal",
+      "actor": "customer",
+      "note": "Customer disputes the amount; appraisers named",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-19",
+      "state": "appraisal",
+      "actor": "umpire",
+      "note": "Umpire award adds $1,174",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-21",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4500,6 +7462,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4542,10 +7511,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 5,
+    "days_since_inception": 1095,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-08",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-08",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-09",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-09",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4589,6 +7599,15 @@
      "citations": []
     },
     "next_action": "Hold decision; Estimate is above the desk-review limit; inspect before repair (F.4).",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Loss 5 days after the policy began"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4631,10 +7650,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 5,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-14",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-14",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-15",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-15",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4678,6 +7738,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4712,10 +7779,79 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 1796,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-05-31",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 6 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-31",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-01",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-01",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-03",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-15",
+      "state": "appeal",
+      "actor": "customer",
+      "note": "Customer appeals the denial",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-03",
+      "state": "appeal",
+      "actor": "manager",
+      "note": "Denial upheld; clauses re-checked",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-05",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4764,6 +7900,13 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $7,909 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 7909,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4806,10 +7949,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 1480,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-10-05",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-05",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-06",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-06",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4857,6 +8041,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,820 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5820,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4899,10 +8090,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 443,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-22",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 2 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-22",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-23",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -4946,6 +8178,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing F.1 for adjuster review.",
+    "triage": {
+     "track": "fast_track",
+     "score": 1,
+     "signals": [
+      "Claim text tried to instruct the system"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -4984,10 +8225,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 370,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-09",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 6 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-09",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5040,6 +8322,13 @@
      "citations": []
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $7,959 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 7959,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5086,10 +8375,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 2,
+    "days_since_inception": 1115,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-06",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-06",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-07",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-07",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5133,6 +8463,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing B.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "2 other claims in the last 12 months"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5179,10 +8518,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 210,
+    "prior_claims_12m": 2
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-01",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-01",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-02",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-02",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5226,6 +8606,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,767 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5767,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5268,10 +8655,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 1286,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-05",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 6 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5324,6 +8752,13 @@
      ]
     },
     "next_action": "Approve payment of $3,908 (estimate less $1,000 deductible); open a subrogation file for about $4,908.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 3908,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5366,10 +8801,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 335,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-09",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-09",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 4908
+    "expected_recovery": 4908,
+    "staged": false
    }
   },
   {
@@ -5418,6 +8894,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5464,10 +8947,65 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 1529,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-04-11",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-11",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-12",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-12",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-16",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-04-18",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5520,6 +9058,13 @@
      ]
     },
     "next_action": "Approve payment of $4,476 (estimate less $500 deductible); open a subrogation file for about $4,976.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4476,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5554,10 +9099,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 3,
+    "days_since_inception": 2038,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-03-31",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-03-31",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-01",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-01",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 4976
+    "expected_recovery": 4976,
+    "staged": false
    }
   },
   {
@@ -5610,6 +9196,13 @@
      ]
     },
     "next_action": "Approve payment of $3,304 (estimate less $1,000 deductible); open a subrogation file for about $4,304.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 3304,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5648,10 +9241,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 4,
+    "days_since_inception": 689,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-17",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 7 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-17",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-18",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-18",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 4304
+    "expected_recovery": 4304,
+    "staged": false
    }
   },
   {
@@ -5695,6 +9329,15 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,449 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Claim text tried to instruct the system"
+     ]
+    },
+    "pay_amount": 5449,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5737,10 +9380,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 1554,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-14",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-14",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-15",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-15",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5784,6 +9468,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing B.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5830,10 +9521,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 103,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-04-17",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-17",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-18",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-18",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5881,6 +9613,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $6,098 (estimate less $500 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 6098,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -5919,10 +9658,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 991,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-07-08",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 10 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-08",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-09",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-09",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-10",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $6,098",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-13",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $6,098 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-15",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -5966,6 +9767,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $4,145 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4145,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6008,10 +9816,86 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 897,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-10-19",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-19",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-20",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-20",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-24",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $4,145",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-27",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $4,145 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-11-06",
+      "state": "appraisal",
+      "actor": "customer",
+      "note": "Customer disputes the amount; appraisers named",
+      "simulated": true
+     },
+     {
+      "date": "2026-12-11",
+      "state": "appraisal",
+      "actor": "umpire",
+      "note": "Umpire award adds $559",
+      "simulated": true
+     },
+     {
+      "date": "2026-12-13",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6069,6 +9953,13 @@
      ]
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $4,034 (estimate less $1,000 deductible); open a subrogation file for about $2,517.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4034,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6107,10 +9998,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 0,
+    "days_since_inception": 992,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-07-18",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-18",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-19",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-19",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 2517
+    "expected_recovery": 2517,
+    "staged": false
    }
   },
   {
@@ -6167,6 +10099,15 @@
      "citations": []
     },
     "next_action": "Hold decision; No police report on file; request it before deciding liability.",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Large estimate with no police report"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6197,10 +10138,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 2301,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-12-06",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 2 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-06",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-07",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-12-07",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "needs_review",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6244,6 +10226,15 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,423 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 1,
+     "signals": [
+      "Claim text tried to instruct the system"
+     ]
+    },
+    "pay_amount": 5423,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6282,10 +10273,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 1208,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-14",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-14",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-15",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-15",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6338,6 +10370,13 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $24,382 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 24382,
+    "approver": "manager",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6368,10 +10407,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 5,
+    "days_since_inception": 1887,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-07-24",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 11 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-24",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-25",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-25",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the manager",
+      "simulated": false
+     },
+     {
+      "date": "2026-07-27",
+      "state": "approved",
+      "actor": "manager",
+      "note": "Approved $24,382",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-30",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $24,382 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-08-01",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6420,6 +10521,13 @@
      "citations": []
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $3,124 (estimate less $1,000 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 3124,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6458,10 +10566,72 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 465,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-09-26",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-26",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-27",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-27",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-01",
+      "state": "approved",
+      "actor": "adjuster",
+      "note": "Approved $3,124",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-04",
+      "state": "paid",
+      "actor": "adjuster",
+      "note": "Paid $3,124 to the repairer",
+      "simulated": true
+     },
+     {
+      "date": "2026-10-06",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6505,6 +10675,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $3,497 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 3497,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6539,10 +10716,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 47,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-16",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-16",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-17",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-17",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6591,6 +10809,15 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing B.2 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Loss 13 days after the policy began"
+     ]
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6629,10 +10856,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 9,
+    "days_since_inception": 13,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-02-21",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 3 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-21",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-22",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-22",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": true
    }
   },
   {
@@ -6690,6 +10958,15 @@
      ]
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $7,612 (estimate less $250 deductible); open a subrogation file for about $7,862.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Loss 11 days after the policy began"
+     ]
+    },
+    "pay_amount": 7612,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6736,10 +11013,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 11,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-06-15",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-15",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-16",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-16",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 7862
+    "expected_recovery": 7862,
+    "staged": false
    }
   },
   {
@@ -6783,6 +11101,13 @@
      "citations": []
     },
     "next_action": "Approve payment of $5,528 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 5528,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6821,10 +11146,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": true,
+    "report_delay_days": 5,
+    "days_since_inception": 1930,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-10-07",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-07",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-08",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-10-08",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -6882,6 +11248,15 @@
      ]
     },
     "next_action": "No police report on file; request it before deciding liability. Then approve payment of $5,876 (estimate less $500 deductible); open a subrogation file for about $6,376.",
+    "triage": {
+     "track": "standard",
+     "score": 2,
+     "signals": [
+      "Reported 51 days after the loss"
+     ]
+    },
+    "pay_amount": 5876,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -6928,10 +11303,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 51,
+    "days_since_inception": 1254,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-11-24",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 9 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-24",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-25",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-11-25",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": true,
-    "expected_recovery": 6376
+    "expected_recovery": 6376,
+    "staged": false
    }
   },
   {
@@ -6980,6 +11396,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing C.3 for adjuster review.",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -7010,10 +11433,79 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 6,
+    "days_since_inception": 381,
+    "prior_claims_12m": 1
+   },
+   "lifecycle": {
+    "state": "closed",
+    "events": [
+     {
+      "date": "2026-06-04",
+      "state": "reported",
+      "actor": "agent",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-04",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-05",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     },
+     {
+      "date": "2026-06-06",
+      "state": "denied",
+      "actor": "supervisor",
+      "note": "Denied with a coverage position letter",
+      "simulated": true
+     },
+     {
+      "date": "2026-06-18",
+      "state": "appeal",
+      "actor": "customer",
+      "note": "Customer appeals the denial",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-06",
+      "state": "appeal",
+      "actor": "manager",
+      "note": "Denial upheld; clauses re-checked",
+      "simulated": true
+     },
+     {
+      "date": "2026-07-08",
+      "state": "closed",
+      "actor": "adjuster",
+      "note": "File closed",
+      "simulated": true
+     }
+    ],
+    "history": true
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -7066,6 +11558,13 @@
      "citations": []
     },
     "next_action": "Estimate is above the desk-review limit; inspect before repair (F.4). Then approve payment of $8,639 (estimate less $100 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 8639,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -7108,10 +11607,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 2,
+    "days_since_inception": 757,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-09-09",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 12 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-09",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-09-10",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -7155,6 +11695,13 @@
      "citations": []
     },
     "next_action": "Draft a coverage position letter citing E.1 for adjuster review.",
+    "triage": {
+     "track": "fast_track",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 0,
+    "approver": "supervisor",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -7189,10 +11736,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 1,
+    "days_since_inception": 1820,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-04-30",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 4 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-04-30",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Fast track",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-01",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-05-01",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the supervisor",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "not_covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   },
   {
@@ -7241,6 +11829,13 @@
      "citations": []
     },
     "next_action": "No photos of the damage; request photos or schedule an appraisal. Then approve payment of $4,740 (estimate less $250 deductible).",
+    "triage": {
+     "track": "standard",
+     "score": 0,
+     "signals": []
+    },
+    "pay_amount": 4740,
+    "approver": "adjuster",
     "requires_human_approval": true,
     "redacted": true
    },
@@ -7287,10 +11882,51 @@
      "reason": "queued for adjuster approval"
     }
    ],
+   "intake": {
+    "injury_reported": false,
+    "report_delay_days": 4,
+    "days_since_inception": 1936,
+    "prior_claims_12m": 0
+   },
+   "lifecycle": {
+    "state": "pending_approval",
+    "events": [
+     {
+      "date": "2026-02-26",
+      "state": "reported",
+      "actor": "customer",
+      "note": "Reported with 0 photos",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-26",
+      "state": "triaged",
+      "actor": "triage",
+      "note": "Standard track",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-27",
+      "state": "investigating",
+      "actor": "agents",
+      "note": "Brief drafted by the agents",
+      "simulated": false
+     },
+     {
+      "date": "2026-02-27",
+      "state": "pending_approval",
+      "actor": "compliance",
+      "note": "Waiting for the adjuster",
+      "simulated": false
+     }
+    ],
+    "history": false
+   },
    "label": {
     "coverage_decision": "covered",
     "subrogation": false,
-    "expected_recovery": 0
+    "expected_recovery": 0,
+    "staged": false
    }
   }
  ]

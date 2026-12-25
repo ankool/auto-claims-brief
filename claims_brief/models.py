@@ -51,6 +51,11 @@ class ClaimFile(BaseModel):
     police_report_text: str | None = None
     estimate: list[EstimateLine] = Field(default_factory=list)
     photos_count: int = 0
+    # v0.2 intake context (from the report form or the synthetic generator)
+    injury_reported: bool = False
+    report_delay_days: int = 1
+    days_since_inception: int = 400
+    prior_claims_12m: int = 0
 
 
 # ---------- Agent outputs ----------
@@ -95,6 +100,12 @@ class SubrogationAssessment(BaseModel):
     citations: list[Citation]
 
 
+class Triage(BaseModel):
+    track: Literal["fast_track", "standard", "siu"]
+    score: int
+    signals: list[str]
+
+
 class Brief(BaseModel):
     claim_id: str
     facts: ExtractedFacts
@@ -102,6 +113,9 @@ class Brief(BaseModel):
     gaps: list[Gap]
     subrogation: SubrogationAssessment
     next_action: str
+    triage: Triage | None = None
+    pay_amount: int = 0
+    approver: Literal["adjuster", "supervisor", "manager"] = "adjuster"
     requires_human_approval: bool = True
     redacted: bool = True
 
@@ -117,3 +131,4 @@ class ClaimLabel(BaseModel):
     gap_codes: list[str]
     subrogation: bool
     expected_recovery: int
+    staged: bool = False

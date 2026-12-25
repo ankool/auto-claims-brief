@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:58:16.882Z",
+  "generated": "2026-12-25T02:01:58.460Z",
   "product": "claims-brief",
   "stages": [
     {
@@ -59,7 +59,7 @@
       "id": "testing",
       "title": "Testing",
       "status": "done",
-      "summary": "Holdout 10/10; stress 8/10 (reported, not gating)",
+      "summary": "Holdout 11/11; stress 9/11 (reported, not gating)",
       "artifacts": [
         {
           "title": "Eval plan",
@@ -75,6 +75,11 @@
       "gates": [
         {
           "name": "Holdout suite passes every threshold",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Triage catches planted staged losses",
           "passed": true,
           "detail": ""
         }
