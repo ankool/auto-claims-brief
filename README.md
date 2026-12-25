@@ -17,7 +17,7 @@ Live demo: https://ankool.github.io/auto-claims-brief/
 
 A captioned product demo: the orchestrator and its agents, a customer reporting a claim with photos, the
 adjuster's cited brief and recovery, special-investigations triage with authority limits, an injection
-attempt, an override with a reason, simulated arbitration after a decision, and the evals panel.
+attempt, an override with a reason, arbitration after a decision, and the evals panel.
 Synthetic data; no real customers.
 
 ## The business problem
