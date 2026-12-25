@@ -7,6 +7,12 @@ missing, and the recovery opportunity, all queued for a person to approve.
 > Personal project. Synthetic claims and a synthetic policy wording only; no real people, insurers or
 > employer material. Figures marked **SIMULATED** are not measured outcomes.
 
+## Watch it
+[![70-second walkthrough](site/media/walkthrough-poster.jpg)](site/media/walkthrough.mp4)
+
+A captioned product demo of one adjuster's path: queue, brief, cited clause, recovery, an injection
+attempt, an override with a reason, and the build evidence panel. Synthetic data; no real customers.
+
 ## The business problem
 Adjusters read the FNOL, police report, estimate and policy wording by hand. US insurers recovered
 4.5% of net claims paid through salvage and subrogation (1996 to 2021), and the top fifth of insurers
