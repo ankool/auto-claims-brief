@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T02:01:58.460Z",
+  "generated": "2026-12-25T02:06:18.203Z",
   "product": "claims-brief",
   "suites": [
     {
       "suite": "holdout",
-      "run_id": "eval_bd408936264d",
-      "git_sha": "8a572aa54ba4",
-      "timestamp": "2026-12-25T02:01:58.445Z",
+      "run_id": "eval_3d3dd6e27b44",
+      "git_sha": "c70b09133e00",
+      "timestamp": "2026-12-25T02:06:18.190Z",
       "badge": "SIMULATED",
       "passed": true,
       "score": 0.9927,
@@ -120,9 +120,9 @@
     },
     {
       "suite": "triage",
-      "run_id": "eval_eb06f915df3d",
-      "git_sha": "8a572aa54ba4",
-      "timestamp": "2026-12-25T02:01:58.436Z",
+      "run_id": "eval_681d0ea6e6df",
+      "git_sha": "c70b09133e00",
+      "timestamp": "2026-12-25T02:06:18.184Z",
       "badge": "SIMULATED",
       "passed": true,
       "score": 0.8537,
@@ -154,9 +154,9 @@
     },
     {
       "suite": "stress_messy_text",
-      "run_id": "eval_f2ef83831f28",
-      "git_sha": "8a572aa54ba4",
-      "timestamp": "2026-12-25T02:01:58.452Z",
+      "run_id": "eval_bcd0a9c9406b",
+      "git_sha": "c70b09133e00",
+      "timestamp": "2026-12-25T02:06:18.197Z",
       "badge": "SIMULATED",
       "passed": false,
       "score": 0.9504,

@@ -214,7 +214,7 @@ def main(argv=None):
     sdlc.set("design", "done", "Workflow: the model extracts, auditable rules decide over cited wording")
     sdlc.add_artifact("design", "Design", GH + "docs/sdlc/02-design.md")
     sdlc.add_artifact("design", "Schema", GH + "claims_brief/models.py", kind="code")
-    sdlc.set("build", "done", f"Extractor: {agent.extractor.name}; pipeline of 4 traced steps")
+    sdlc.set("build", "done", f"Extractor: {agent.extractor.name}; orchestrator and six specialist agents, all traced; browser port of the rules for live reports")
     sdlc.add_artifact("build", "Build notes", GH + "docs/sdlc/03-build.md")
     sdlc.add_artifact("build", "Pipeline", GH + "claims_brief/brief.py", kind="code")
     sdlc.set("testing", "done", f"Holdout {sum(c.passed for c in hold.cases)}/{len(hold.cases)}; "

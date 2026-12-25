@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T02:01:58.460Z",
+  "generated": "2026-12-25T02:06:18.203Z",
   "product": "claims-brief",
   "stages": [
     {
@@ -40,7 +40,7 @@
       "id": "build",
       "title": "Build",
       "status": "done",
-      "summary": "Extractor: rules-v1; pipeline of 4 traced steps",
+      "summary": "Extractor: rules-v1; orchestrator and six specialist agents, all traced; browser port of the rules for live reports",
       "artifacts": [
         {
           "title": "Build notes",

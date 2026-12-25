@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Claims Brief · cited claim briefs and subrogation finder</title>
-<meta name="claude:search" content="Demo of an AI claims workflow that turns synthetic auto insurance claim files into cited, decision-ready briefs with subrogation recovery estimates. A person browses a claim queue table, opens a brief, reads cited policy clauses and approves or overrides. An orchestrator and five specialist agents are drawn as a constellation. A collapsible right panel shows agents, AI SDLC stages, eval scores, telemetry and guardrails, like an observability console.">
+<meta name="claude:search" content="Demo of an AI claims workflow that turns synthetic auto insurance claim files into cited, decision-ready briefs with subrogation recovery estimates. A person browses a claim queue table, opens a brief, reads cited policy clauses and approves or overrides. An orchestrator and six specialist agents are drawn as a constellation. A collapsible right panel shows agents, AI SDLC stages, eval scores, telemetry and guardrails, like an observability console.">
 <meta name="description" content="An AI claims workflow that turns an auto claim file into a cited, decision-ready brief and finds subrogation opportunities. Synthetic data, measured evals, every decision approved by a person.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="panel.css">
@@ -26,11 +26,18 @@
       <div class="mast-meta">
         <span class="badge" data-badge="SIMULATED">SIMULATED DATA</span>
         <span class="mono subtle" id="runMeta"></span>
+        <button class="btn primary" id="reportBtn" type="button">Report a claim</button>
         <a class="watch" id="watchDemo" href="media/walkthrough.mp4" aria-label="Watch the 70-second product demo">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h13v12H3z M16 10l5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           Product demo · 70 s</a>
       </div>
     </header>
+
+    <nav class="personas" aria-label="View as">
+      <span class="p-label">Viewing as</span>
+      <div class="filters" role="group" aria-label="Persona" id="personaBar"></div>
+      <span class="subtle" id="personaDesc"></span>
+    </nav>
 
     <section class="kpis" aria-label="Headline results" id="kpis"></section>
 
@@ -38,7 +45,7 @@
       <header class="agents-head">
         <div>
           <h2 id="h-agents">Who does the work</h2>
-          <p class="subtle" id="agentsLede">An orchestrator routes each claim through five specialist agents, then hands the brief to a human adjuster. Select an agent to see its trace.</p>
+          <p class="subtle" id="agentsLede">An orchestrator routes each claim through six specialist agents, then hands the brief to a human adjuster. Select an agent to see its trace.</p>
         </div>
         <div class="filters" role="group" aria-label="Which agents">
           <button class="chip-btn" aria-pressed="true" data-kind="runtime">Running the product</button>
@@ -63,7 +70,7 @@
         <div class="table-wrap">
           <table class="grid" aria-describedby="queueHelp">
             <thead><tr>
-              <th scope="col">Claim</th><th scope="col">Loss</th><th scope="col">Position</th>
+              <th scope="col">Claim</th><th scope="col">Stage</th><th scope="col">Loss</th><th scope="col">Position</th>
               <th scope="col" class="num">Estimate</th><th scope="col" class="num">Recovery</th><th scope="col">Gaps</th><th scope="col"><span class="sr-only">Flags</span></th>
             </tr></thead>
             <tbody id="rows"></tbody>
@@ -81,6 +88,43 @@
   </main>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog id="reportDlg" aria-labelledby="h-report">
+  <form id="reportForm" method="dialog" novalidate>
+    <header class="dlg-head"><h2 id="h-report">Report a claim</h2><span class="badge" data-badge="LIVE">LIVE</span>
+      <button class="btn ghost" value="cancel" aria-label="Close">✕</button></header>
+    <div id="reportSteps">
+      <fieldset><legend>1 · Policy and who is reporting</legend>
+        <label>Policy <select name="policy"></select></label>
+        <label>Reporting as <select name="reporter"><option value="customer">The policyholder</option><option value="agent">Their agent or broker</option></select></label>
+        <p class="subtle small">Demo policyholders are synthetic. Don't enter real personal details.</p>
+      </fieldset>
+      <fieldset><legend>2 · What happened</legend>
+        <label>Date of loss <input type="date" name="loss_date" required></label>
+        <label>Type of loss <select name="loss_type"></select></label>
+        <label>Who was driving <select name="driver"></select></label>
+        <label class="wide">In your words <textarea name="story" rows="3" placeholder="For example: I was stopped at a light on Main St when the car behind hit my rear bumper."></textarea></label>
+        <label class="check"><input type="checkbox" name="rideshare"> The car was being used for rideshare or deliveries</label>
+        <label class="check"><input type="checkbox" name="injury"> Someone was hurt</label>
+      </fieldset>
+      <fieldset id="otherParty"><legend>3 · The other party and the police</legend>
+        <label class="check"><input type="checkbox" name="other_known" checked> I have the other driver's details</label>
+        <label class="check"><input type="checkbox" name="other_cited"> Police cited the other driver</label>
+        <label class="check" id="myFault"><input type="checkbox" name="my_fault"> I think I was at fault</label>
+      </fieldset>
+      <fieldset><legend>Police report and estimate</legend>
+        <label class="check"><input type="checkbox" name="police"> A police report was filed</label>
+        <label>Repair estimate, if you have one <input type="number" name="estimate" min="0" step="50" value="0" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset><legend>4 · Photos</legend>
+        <div class="slots" id="slots"></div>
+        <p class="subtle small">Photos stay on this device. Nothing is uploaded.</p>
+      </fieldset>
+      <aside class="intake-check" aria-live="polite"><h3>Intake agent: before you submit</h3><ul id="intakeNeeds"></ul></aside>
+      <div class="actions"><button class="btn primary" value="submit">Submit claim</button><button class="btn" value="cancel">Cancel</button></div>
+    </div>
+    <div id="reportResult" hidden></div>
+  </form>
+</dialog>
 <script src="panel.js" data-base="data/" data-title="Auto Claims Brief" data-video="media/walkthrough.mp4" data-poster="media/walkthrough-poster.jpg" defer></script>
 <script src="agents-view.js" defer></script>
 <script src="app.js" type="module"></script>
