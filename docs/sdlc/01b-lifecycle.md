@@ -21,7 +21,7 @@ approval within authority limits, and the paths a claim takes after a decision. 
 ## States
 `reported → triaged → investigating → pending_approval → approved | denied → paid → closed`
 
-Branches after a decision (shown as **SIMULATED** case states with dates and deadlines, not live workflows):
+Branches after a decision (seeded case states with dates and deadlines, not live workflows):
 - **Appeal** (customer disputes a denial): supervisor review, then the denial is upheld or overturned.
 - **Appraisal** (amount dispute on a covered claim): each side names an appraiser, an umpire decides, award paid.
 - **Subrogation**: demand to the other insurer; paid, or filed for inter-company arbitration; award recovered.
@@ -53,7 +53,7 @@ produce a brief, a triage track and an approver tier, badged **LIVE** because th
 - FR7 Triage assigns fast track, standard or SIU with the signals that decided it.
 - FR8 Each claim shows its lifecycle state and timeline, with the persona who acted at each step.
 - FR9 Approval is gated by authority tier; denials always need a supervisor.
-- FR10 Simulated appeal, appraisal, subrogation arbitration and litigation paths, labelled SIMULATED.
+- FR10 Simulated appeal, appraisal, subrogation arbitration and litigation paths.
 - NFR6 Browser rules match the Python rules on every holdout claim (parity test).
 - NFR7 Photos and typed details never leave the browser.
 

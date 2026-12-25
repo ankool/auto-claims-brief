@@ -40,7 +40,7 @@ function renderKpis() {
     { l: "Coverage position accuracy", b: eb, v: pct(get("coverage_decision_accuracy").score), s: `Citations verbatim: ${pct(get("citation_faithfulness").score)}` },
     { l: "Wrongful denials", b: eb, v: esc(denial.detail.split(" covered")[0]), s: "Covered claims marked not covered" },
     { l: "Recovery found per 1,000 claims", b: "SIMULATED", v: money(value.recovered_per_1000_claims), s: `${flagged} of ${briefs.briefs.length} claims have a recovery path` },
-  ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)} <span class="badge" data-badge="${k.b}">${k.b}</span></div><div class="k-val">${k.v}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
+  ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)}</div><div class="k-val">${k.v}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
 }
 
 /* ---------------- queue ---------------- */
@@ -59,7 +59,7 @@ const SCOPE = {
   supervisor: { text: "Waiting for a supervisor: larger payments, denials and SIU claims", f: (b) => pending(b) && b.brief.approver === "supervisor" },
   manager: { text: "Waiting for a manager: payments above the supervisor limit", f: (b) => pending(b) && b.brief.approver === "manager" },
   subrogation: { text: "Covered claims with money to recover", f: (b) => b.brief.subrogation.opportunity },
-  counsel: { text: "Claims that went to suit (simulated)", f: (b) => hasState(b, "litigation") },
+  counsel: { text: "Claims that went to suit", f: (b) => hasState(b, "litigation") },
   auditor: { text: "Every claim, read-only, with its audit trail", f: () => true },
 };
 const allClaims = () => [...state.local, ...state.data.briefs.briefs];
@@ -148,7 +148,7 @@ function renderBrief() {
       <h3>${esc(isPending ? `With the ${TIER[x.approver]} for a decision` : STAGE[lc.state])}</h3>
       <p>${esc(isPending ? (x.gaps.length ? "To speed this up: " + x.gaps.map((g) => g.detail.split(";")[0].replace("No ", "send the ").toLowerCase()).join("; ") + "." : "Nothing more is needed from you.")
         : lc.events[lc.events.length - 1].note)}</p>
-      ${hasState(b, "denied") && !hasState(b, "appeal") ? `<div class="actions"><button class="btn" disabled title="Simulated in this demo">Appeal this decision</button></div>` : ""}
+      ${hasState(b, "denied") && !hasState(b, "appeal") ? `<div class="actions"><button class="btn" disabled title="Not part of this demo">Appeal this decision</button></div>` : ""}
     </div>` : isPending ? `
     <div class="decision">
       <div class="d-top"><span class="d-label">Decision required · ${esc(TIER[x.approver])}</span><span class="cid">${esc(b.claim_id)}</span></div>
@@ -162,7 +162,7 @@ function renderBrief() {
       </div>
     </div>` : `
     <div class="decision done">
-      <div class="d-top"><span class="d-label">Decided · history <span class="badge" data-badge="SIMULATED">SIMULATED</span></span><span class="cid">${esc(b.claim_id)}</span></div>
+      <div class="d-top"><span class="d-label">Decided · history</span><span class="cid">${esc(b.claim_id)}</span></div>
       <h3>${esc(STAGE[lc.state])}${branches.length ? " after " + branches.map((x) => STAGE[x].toLowerCase()).filter((v, i, a) => a.indexOf(v) === i).join(" and ") : ""}</h3>
       <p>${esc(lc.events.filter((e) => e.simulated).slice(-2, -1)[0]?.note || "")}</p>
     </div>`;
@@ -184,7 +184,7 @@ function renderBrief() {
       <ul class="reasons">${x.coverage.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
       ${x.coverage.citations.map((c) => `<p class="quote">${cite(c)}“${esc(c.quote)}…”</p>`).join("")}
     </div>
-    <div class="bsec"><h4>Subrogation <span class="badge" data-badge="SIMULATED">SIMULATED</span></h4>
+    <div class="bsec"><h4>Subrogation</h4>
       ${x.subrogation.opportunity ? `<div class="subro"><span>Expected recovery from the other driver's insurer</span><span class="amt">${money(x.subrogation.expected_recovery)}</span>
         <span class="share" aria-label="Third-party fault share ${Math.round(x.subrogation.third_party_fault_share * 100)}%"><i style="width:${x.subrogation.third_party_fault_share * 100}%"></i></span>
         <span class="subtle">Third-party fault share ${Math.round(x.subrogation.third_party_fault_share * 100)}%</span><span>${x.subrogation.citations.map(cite).join(" ")}</span></div>` : ""}
@@ -197,7 +197,7 @@ function renderBrief() {
       <p class="doc"><b>POLICE REPORT</b>${esc(b.police_report_text || "None on file")}</p>
       <p class="doc"><b>ESTIMATE</b>${b.estimate.map((e) => `${esc(e.description)} ${money(e.amount)}`).join(" · ")}</p>
     </div>
-    <div class="bsec"><h4>Timeline ${lc.events.some((e) => e.simulated) ? '<span class="badge" data-badge="SIMULATED">SIMULATED AFTER DECISION</span>' : ""}</h4>
+    <div class="bsec"><h4>Timeline</h4>
       <ol class="timeline">${lc.events.concat(d ? [{ date: d.at.slice(0, 10), state: d.kind === "approved" ? "approved" : "pending_approval", actor: d.by || "adjuster", note: d.kind === "approved" ? "Approved as proposed (this browser)" : "Overridden: " + d.reason, simulated: false }] : [])
         .map((e) => `<li class="${e.simulated ? "sim" : ""}"><time>${esc(e.date)}</time><b>${esc(STAGE[e.state])}</b><span>${esc(e.note)}</span><em>${esc(personaName(e.actor))}</em></li>`).join("")}</ol></div>
     ${spans.length ? `<div class="bsec"><h4>Trace</h4><p class="subtle" style="margin:0 0 8px">${spans.length} steps, ${spans.reduce((a, s) => a + s.duration_ms, 0).toFixed(2)} ms, ${spans.reduce((a, s) => a + s.input_tokens + s.output_tokens, 0)} tokens</p><button class="btn" id="showTrace">Show trace in panel</button></div>`

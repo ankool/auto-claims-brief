@@ -5,7 +5,7 @@
 - [ ] No new field in `ExtractedFacts` without a label and an eval case.
 - [ ] Any change to coverage rules names the clause it implements.
 - [ ] Prompt changes reviewed for instruction leakage and evidence/instruction separation.
-- [ ] Simulated figures carry the SIMULATED badge on the page and in the README.
+- [ ] The side panel says once that the data is synthetic; the README says it once.
 - [ ] No real names, policy numbers or employer material in data, tests or screenshots.
 
 ## Human review in the product
