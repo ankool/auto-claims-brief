@@ -48,7 +48,7 @@ Adjuster time saved assumes 18 minutes per claim; not measured.
 ## Claim lifecycle and personas
 `reported → triaged → investigating → awaiting approval → approved or denied → paid → closed`, with
 appeal, appraisal, subrogation arbitration and litigation as **SIMULATED** branches after a decision.
-The page has a "Viewing as" switcher for ten seats (customer, agent or broker, desk adjuster, SIU analyst,
+The page has a "Viewing as" switcher for nine seats (customer, agent or broker, desk adjuster, SIU analyst,
 claims supervisor, claims manager, subrogation specialist, defense counsel, auditor), and Approve is off
 for anyone below the claim's authority tier (adjuster up to $7,500, supervisor up to $15,000 and every
 denial or SIU claim, manager above). **Report a claim** runs the same rules in the browser (`site/rules.js`,
